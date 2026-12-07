@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>水木情报局 · SHUIMU INTEL</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Noto+Sans+SC:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "error": "#ffb4ab",
+            "inverse-on-surface": "#313032",
+            "secondary": "#45dfa4",
+            "inverse-primary": "#5d5f5f",
+            "primary-fixed-dim": "#c6c6c7",
+            "surface-container-low": "#1c1b1d",
+            "surface-dim": "#131315",
+            "tertiary-container": "#ffdadc",
+            "secondary-fixed": "#68fcbf",
+            "on-error-container": "#ffdad6",
+            "on-primary-fixed-variant": "#454747",
+            "on-tertiary-fixed-variant": "#891933",
+            "outline": "#8e9192",
+            "surface-container": "#201f22",
+            "error-container": "#93000a",
+            "surface-container-high": "#2a2a2c",
+            "on-secondary-fixed-variant": "#005137",
+            "secondary-container": "#00bd85",
+            "primary-fixed": "#e2e2e2",
+            "outline-variant": "#444748",
+            "surface-bright": "#39393b",
+            "on-primary-container": "#636565",
+            "surface-tint": "#c6c6c7",
+            "surface-container-highest": "#353437",
+            "tertiary-fixed": "#ffdadc",
+            "tertiary-fixed-dim": "#ffb2b9",
+            "secondary-fixed-dim": "#45dfa4",
+            "on-tertiary-fixed": "#400010",
+            "primary": "#ffffff",
+            "on-tertiary": "#67001f",
+            "on-primary-fixed": "#1a1c1c",
+            "background": "#131315",
+            "primary-container": "#e2e2e2",
+            "on-surface": "#e5e1e4",
+            "on-secondary": "#003825",
+            "surface": "#131315",
+            "surface-variant": "#353437",
+            "on-primary": "#2f3131",
+            "on-secondary-container": "#00452e",
+            "surface-container-lowest": "#0e0e10",
+            "on-surface-variant": "#c4c7c8",
+            "on-background": "#e5e1e4",
+            "on-error": "#690005",
+            "on-secondary-fixed": "#002114",
+            "on-tertiary-container": "#b1394f",
+            "tertiary": "#ffffff",
+            "inverse-surface": "#e5e1e4"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "space-xl": "2rem",
+            "space-xs": "0.25rem",
+            "gutter": "1rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "margin": "1.5rem"
+          },
+          "fontFamily": {
+            "body-lg": ["Inter", "Noto Sans SC", "sans-serif"],
+            "label-md": ["Inter", "Noto Sans SC", "sans-serif"],
+            "mono-lg": ["JetBrains Mono", "monospace"],
+            "body-sm": ["Inter", "Noto Sans SC", "sans-serif"],
+            "headline-sm": ["Inter", "Noto Sans SC", "sans-serif"],
+            "title-md": ["Inter", "Noto Sans SC", "sans-serif"],
+            "label-sm": ["Inter", "Noto Sans SC", "sans-serif"],
+            "mono-sm": ["JetBrains Mono", "monospace"],
+            "headline-md": ["Inter", "Noto Sans SC", "sans-serif"],
+            "headline-lg": ["Inter", "Noto Sans SC", "sans-serif"],
+            "body-md": ["Inter", "Noto Sans SC", "sans-serif"],
+            "mono-md": ["JetBrains Mono", "monospace"]
+          },
+          "fontSize": {
+            "body-lg": ["15px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "mono-lg": ["18px", { "lineHeight": "24px", "fontWeight": "500" }],
+            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "title-md": ["15px", { "lineHeight": "22px", "fontWeight": "500" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "mono-sm": ["11px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "mono-md": ["13px", { "lineHeight": "18px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #131315;
+      color: #e5e1e4;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col selection:bg-surface-container-highest selection:text-primary">
+<!-- Top Minimalist Navigation Bar (TopNavBar) -->
+<header class="sticky top-0 z-50 w-full bg-surface/95 backdrop-blur-md border-b border-outline-variant/40">
+<div class="max-w-[1380px] mx-auto px-6 h-14 flex items-center justify-between">
+<!-- Left: Minimal monochrome geometric icon + bold title + muted tag -->
+<div class="flex items-center gap-3">
+<div class="w-7 h-7 rounded bg-primary text-on-primary flex items-center justify-center">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewbox="0 0 24 24">
+<path d="M12 3L20 7.5V16.5L12 21L4 16.5V7.5L12 3Z"></path>
+<path d="M12 12L20 7.5"></path>
+<path d="M12 12V21"></path>
+<path d="M12 12L4 7.5"></path>
+</svg>
+</div>
+<div class="flex items-baseline gap-2.5">
+<span class="font-title-md text-title-md font-semibold text-primary tracking-tight">水木情报局</span>
+<span class="font-mono-sm text-mono-sm text-outline hidden sm:inline-block">shuimuai.work</span>
+</div>
+</div>
+<!-- Center: Clean underline/pill navigation tabs -->
+<nav class="hidden md:flex items-center gap-6 h-full">
+<a class="h-full flex items-center font-label-md text-label-md border-b-2 border-primary text-primary px-1 transition-colors duration-150" href="#">情报总览</a>
+<a class="h-full flex items-center font-label-md text-label-md text-on-surface-variant hover:text-on-surface px-1 transition-colors duration-150" href="#">宏观市场</a>
+<a class="h-full flex items-center font-label-md text-label-md text-on-surface-variant hover:text-on-surface px-1 transition-colors duration-150" href="#">加密链上</a>
+<a class="h-full flex items-center font-label-md text-label-md text-on-surface-variant hover:text-on-surface px-1 transition-colors duration-150" href="#">AI开源</a>
+<a class="h-full flex items-center font-label-md text-label-md text-on-surface-variant hover:text-on-surface px-1 transition-colors duration-150" href="#">KOL雷达</a>
+</nav>
+<!-- Right: Search trigger + Live Beijing time + Outline button -->
+<div class="flex items-center gap-3">
+<button class="hidden lg:flex items-center gap-2.5 px-3 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant/40 text-on-surface-variant hover:text-on-surface hover:border-outline-variant transition-colors duration-150">
+<span class="material-symbols-outlined text-[16px]">search</span>
+<span class="font-body-sm text-body-sm">搜索情报...</span>
+<kbd class="font-mono-sm text-mono-sm px-1.5 py-0.5 rounded bg-surface-container text-outline">⌘K</kbd>
+</button>
+<div class="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-container-lowest border border-outline-variant/30 text-on-surface-variant">
+<span class="material-symbols-outlined text-[15px] text-outline">schedule</span>
+<span class="font-mono-sm text-mono-sm tabular-nums">14:32 CST</span>
+</div>
+<button class="px-3.5 py-1.5 rounded-lg bg-surface-container-low border border-outline-variant/50 text-primary font-label-md text-label-md hover:bg-surface-container transition-colors duration-150">
+          提交情报
+        </button>
+</div>
+</div>
+</header>
+<!-- Main Workspace -->
+<main class="flex-1 w-full max-w-[1380px] mx-auto px-6 py-6 space-y-6">
+<!-- 2. Sleek Compact Market Ticker Strip (6 minimalist metric cards) -->
+<section aria-label="核心市场行情" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+<!-- BTC/USD -->
+<div class="bg-surface-container-low border border-outline-variant/40 rounded-lg p-3.5 flex items-center justify-between hover:bg-surface-container transition-colors">
+<div class="space-y-1">
+<div class="font-label-sm text-label-sm text-on-surface-variant">BTC/USD</div>
+<div class="font-mono-md text-mono-md font-medium text-primary tabular-nums">$98,420</div>
+<div class="font-mono-sm text-mono-sm text-secondary tabular-nums">+2.4%</div>
+</div>
+<svg class="w-12 h-7 text-secondary" fill="none" viewbox="0 0 48 24">
+<path d="M2 19L10 15L18 17L26 10L34 12L46 4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+</svg>
+</div>
+<!-- ETH/USD -->
+<div class="bg-surface-container-low border border-outline-variant/40 rounded-lg p-3.5 flex items-center justify-between hover:bg-surface-container transition-colors">
+<div class="space-y-1">
+<div class="font-label-sm text-label-sm text-on-surface-variant">ETH/USD</div>
+<div class="font-mono-md text-mono-md font-medium text-primary tabular-nums">$3,680</div>
+<div class="font-mono-sm text-mono-sm text-secondary tabular-nums">+1.2%</div>
+</div>
+<svg class="w-12 h-7 text-secondary" fill="none" viewbox="0 0 48 24">
+<path d="M2 16L11 18L20 13L29 14L38 8L46 6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+</svg>
+</div>
+<!-- SPY -->
+<div class="bg-surface-container-low border border-outline-variant/40 rounded-lg p-3.5 flex items-center justify-between hover:bg-surface-container transition-colors">
+<div class="space-y-1">
+<div class="font-label-sm text-label-sm text-on-surface-variant">SPY</div>
+<div class="font-mono-md text-mono-md font-medium text-primary tabular-nums">$604.2</div>
+<div class="font-mono-sm text-mono-sm text-secondary tabular-nums">+0.4%</div>
+</div>
+<svg class="w-12 h-7 text-secondary" fill="none" viewbox="0 0 48 24">
+<path d="M2 15L12 14L22 15L32 10L46 8" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+</svg>
+</div>
+<!-- QQQ -->
+<div class="bg-surface-container-low border border-outline-variant/40 rounded-lg p-3.5 flex items-center justify-between hover:bg-surface-container transition-colors">
+<div class="space-y-1">
+<div class="font-label-sm text-label-sm text-on-surface-variant">QQQ</div>
+<div class="font-mono-md text-mono-md font-medium text-primary tabular-nums">$521.8</div>
+<div class="font-mono-sm text-mono-sm text-secondary tabular-nums">+0.7%</div>
+</div>
+<svg class="w-12 h-7 text-secondary" fill="none" viewbox="0 0 48 24">
+<path d="M2 18L13 13L24 14L35 7L46 5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+</svg>
+</div>
+<!-- GLD -->
+<div class="bg-surface-container-low border border-outline-variant/40 rounded-lg p-3.5 flex items-center justify-between hover:bg-surface-container transition-colors">
+<div class="space-y-1">
+<div class="font-label-sm text-label-sm text-on-surface-variant">GLD</div>
+<div class="font-mono-md text-mono-md font-medium text-primary tabular-nums">$248.1</div>
+<div class="font-mono-sm text-mono-sm text-error tabular-nums">-0.2%</div>
+</div>
+<svg class="w-12 h-7 text-error" fill="none" viewbox="0 0 48 24">
+<path d="M2 8L12 10L22 9L34 14L46 16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+</svg>
+</div>
+<!-- TLT 20Y美债 -->
+<div class="bg-surface-container-low border border-outline-variant/40 rounded-lg p-3.5 flex items-center justify-between hover:bg-surface-container transition-colors">
+<div class="space-y-1">
+<div class="font-label-sm text-label-sm text-on-surface-variant">TLT 20Y美债</div>
+<div class="font-mono-md text-mono-md font-medium text-primary tabular-nums">$92.4</div>
+<div class="font-mono-sm text-mono-sm text-secondary tabular-nums">+0.3%</div>
+</div>
+<svg class="w-12 h-7 text-secondary" fill="none" viewbox="0 0 48 24">
+<path d="M2 16L14 14L26 12L36 13L46 9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+</svg>
+</div>
+</section>
+<!-- 3. Main Asymmetric 2-Column Desktop Content Grid (68% Main Left + 32% Right Sidebar) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<!-- MAIN LEFT COLUMN (8 of 12 cols ~ 67%) -->
+<div class="lg:col-span-8 space-y-6">
+<!-- a) Top Overview Card ("今日态势与多空情绪") -->
+<section class="bg-surface-container-low border border-outline-variant/40 rounded-lg p-5 space-y-4">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-outline-variant/30">
+<h2 class="font-headline-sm text-headline-sm text-primary">今日态势与多空情绪</h2>
+<!-- KPI Row -->
+<div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+<div class="flex items-baseline gap-1.5">
+<span class="font-body-sm text-body-sm text-on-surface-variant">今日清洗</span>
+<span class="font-mono-md text-mono-md font-medium text-primary tabular-nums">42</span>
+<span class="font-body-sm text-body-sm text-outline">条</span>
+</div>
+<div class="w-px h-3.5 bg-outline-variant/40"></div>
+<div class="flex items-baseline gap-1.5">
+<span class="font-body-sm text-body-sm text-on-surface-variant">8分+ 精选</span>
+<span class="font-mono-md text-mono-md font-medium text-primary tabular-nums">16</span>
+<span class="font-body-sm text-body-sm text-outline">条</span>
+</div>
+<div class="w-px h-3.5 bg-outline-variant/40"></div>
+<div class="flex items-baseline gap-1.5">
+<span class="font-body-sm text-body-sm text-on-surface-variant">长效研报</span>
+<span class="font-mono-md text-mono-md font-medium text-primary tabular-nums">6</span>
+<span class="font-body-sm text-body-sm text-outline">篇</span>
+</div>
+<div class="w-px h-3.5 bg-outline-variant/40"></div>
+<div class="flex items-baseline gap-1.5">
+<span class="font-body-sm text-body-sm text-on-surface-variant">宝藏 KOL</span>
+<span class="font-mono-md text-mono-md font-medium text-primary tabular-nums">12</span>
+<span class="font-body-sm text-body-sm text-outline">位</span>
+</div>
+</div>
+</div>
+<!-- Sentiment Bar + Macro Synthesis -->
+<div class="space-y-3">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">市场情绪：理性分歧</span>
+<span class="font-mono-md text-mono-md font-medium text-primary tabular-nums">64 / 100</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-lowest rounded-full overflow-hidden border border-outline-variant/30">
+<div class="h-full bg-primary rounded-full" style="width: 64%;"></div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed pt-1">
+              美联储降息预期微调与 AI 算力资本开支共振，市场在流动性边际改善与估值分歧中维持结构性震荡。
+            </p>
+</div>
+</section>
+<!-- b) Primary Feed Card ("精选战况流") -->
+<section class="bg-surface-container-low border border-outline-variant/40 rounded-lg overflow-hidden">
+<!-- Header with segmented tabs & dropdown -->
+<div class="p-4 sm:px-5 border-b border-outline-variant/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<div class="flex items-center gap-3 overflow-x-auto">
+<h2 class="font-headline-sm text-headline-sm text-primary mr-2 whitespace-nowrap">精选战况流</h2>
+<div class="inline-flex items-center p-1 rounded-lg bg-surface-container-lowest border border-outline-variant/40">
+<button class="px-3 py-1 rounded text-label-md font-label-md bg-primary text-on-primary transition-colors">全部</button>
+<button class="px-3 py-1 rounded text-label-md font-label-md text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap">宏观与交易</button>
+<button class="px-3 py-1 rounded text-label-md font-label-md text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap">AI 与开源</button>
+<button class="px-3 py-1 rounded text-label-md font-label-md text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap">中长线框架</button>
+<button class="px-3 py-1 rounded text-label-md font-label-md text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap">算力羊毛</button>
+</div>
+</div>
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant/40 text-on-surface-variant hover:text-on-surface font-label-md text-label-md self-start sm:self-auto">
+<span>信源等级</span>
+<span class="material-symbols-outlined text-[16px]">expand_more</span>
+</button>
+</div>
+<!-- Intelligence Rows -->
+<div class="divide-y divide-outline-variant/30">
+<!-- Row 1 -->
+<article class="p-5 hover:bg-surface-container/60 transition-colors">
+<div class="flex items-center justify-between gap-4 mb-2.5">
+<div class="flex items-center gap-2.5 flex-wrap">
+<span class="px-2 py-0.5 rounded bg-secondary/10 text-secondary font-label-sm text-label-sm border border-secondary/20">官方一手实锤</span>
+<span class="font-mono-sm text-mono-sm text-outline">Federal Reserve · 14:12 CST</span>
+</div>
+<span class="px-2 py-0.5 rounded bg-surface-container-highest text-primary font-mono-sm text-mono-sm font-medium tabular-nums">9.4</span>
+</div>
+<h3 class="font-title-md text-title-md font-semibold text-primary mb-1.5">
+                纽约联储逆回购余额跌破 1500 亿美元关口，美元净流动性边际拐点显现
+              </h3>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2 mb-3">
+                最新隔夜逆回购工具（ON RRP）使用量降至三年新低，财政部 TGA 账户发债节奏放缓叠加银行准备金缓冲垫收窄，机构普遍预期美联储将在下次议息会议上讨论放缓 QT 缩表节奏。
+              </p>
+<div class="flex items-center justify-between gap-4">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest border border-outline-variant/30 font-mono-sm text-mono-sm text-outline">#美联储</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest border border-outline-variant/30 font-mono-sm text-mono-sm text-outline">#净流动性</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest border border-outline-variant/30 font-mono-sm text-mono-sm text-outline">#QT缩表</span>
+</div>
+<a class="font-label-md text-label-md text-on-surface hover:text-primary inline-flex items-center gap-1 transition-colors" href="#">
+<span>深度阅读</span>
+<span class="text-outline">→</span>
+</a>
+</div>
+</article>
+<!-- Row 2 -->
+<article class="p-5 hover:bg-surface-container/60 transition-colors">
+<div class="flex items-center justify-between gap-4 mb-2.5">
+<div class="flex items-center gap-2.5 flex-wrap">
+<span class="px-2 py-0.5 rounded bg-secondary/10 text-secondary font-label-sm text-label-sm border border-secondary/20">多源交叉印证</span>
+<span class="font-mono-sm text-mono-sm text-outline">Anthropic / GitHub · 13:45 CST</span>
+</div>
+<span class="px-2 py-0.5 rounded bg-surface-container-highest text-primary font-mono-sm text-mono-sm font-medium tabular-nums">9.2</span>
+</div>
+<h3 class="font-title-md text-title-md font-semibold text-primary mb-1.5">
+                Model Context Protocol (MCP) 生态迎来企业级网关爆发，主流 IDE 完成原生协议对齐
+              </h3>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2 mb-3">
+                过去 48 小时内，包括 Cursor、Windsurf 及多家头部开源 Agent 框架宣布全面兼容 MCP 远程 SSE 传输标准，本地知识库与私有数据库的安全沙箱调用延迟降低 40%。
+              </p>
+<div class="flex items-center justify-between gap-4">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest border border-outline-variant/30 font-mono-sm text-mono-sm text-outline">#MCP</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest border border-outline-variant/30 font-mono-sm text-mono-sm text-outline">#AIAgent</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest border border-outline-variant/30 font-mono-sm text-mono-sm text-outline">#开源协议</span>
+</div>
+<a class="font-label-md text-label-md text-on-surface hover:text-primary inline-flex items-center gap-1 transition-colors" href="#">
+<span>深度阅读</span>
+<span class="text-outline">→</span>
+</a>
+</div>
+</article>
+<!-- Row 3 -->
+<article class="p-5 hover:bg-surface-container/60 transition-colors">
+<div class="flex items-center justify-between gap-4 mb-2.5">
+<div class="flex items-center gap-2.5 flex-wrap">
+<span class="px-2 py-0.5 rounded bg-surface-container-highest text-on-surface-variant font-label-sm text-label-sm border border-outline-variant/40">社区实测反馈</span>
+<span class="font-mono-sm text-mono-sm text-outline">Glassnode / Dune · 12:18 CST</span>
+</div>
+<span class="px-2 py-0.5 rounded bg-surface-container-highest text-primary font-mono-sm text-mono-sm font-medium tabular-nums">8.9</span>
+</div>
+<h3 class="font-title-md text-title-md font-semibold text-primary mb-1.5">
+                BTC 长期持有者（LTH）派发速率明显放缓，交易所存量跌至 2018 年以来最低水平
+              </h3>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2 mb-3">
+                链上数据显示 $95,000 区间形成强效换手支撑，现货 ETF 连续五个交易日录得净流入，期权市场隐含波动率（IV）维持在温和区间，未见过度杠杆泡沫。
+              </p>
+<div class="flex items-center justify-between gap-4">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest border border-outline-variant/30 font-mono-sm text-mono-sm text-outline">#BTC</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest border border-outline-variant/30 font-mono-sm text-mono-sm text-outline">#链上数据</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest border border-outline-variant/30 font-mono-sm text-mono-sm text-outline">#现货ETF</span>
+</div>
+<a class="font-label-md text-label-md text-on-surface hover:text-primary inline-flex items-center gap-1 transition-colors" href="#">
+<span>深度阅读</span>
+<span class="text-outline">→</span>
+</a>
+</div>
+</article>
+<!-- Row 4 -->
+<article class="p-5 hover:bg-surface-container/60 transition-colors">
+<div class="flex items-center justify-between gap-4 mb-2.5">
+<div class="flex items-center gap-2.5 flex-wrap">
+<span class="px-2 py-0.5 rounded bg-tertiary-fixed/10 text-tertiary-fixed-dim font-label-sm text-label-sm border border-tertiary-fixed/20">大V个人推演</span>
+<span class="font-mono-sm text-mono-sm text-outline">SemiAnalysis · 10:50 CST</span>
+</div>
+<span class="px-2 py-0.5 rounded bg-surface-container-highest text-primary font-mono-sm text-mono-sm font-medium tabular-nums">8.6</span>
+</div>
+<h3 class="font-title-md text-title-md font-semibold text-primary mb-1.5">
+                北美四大云厂商 2025 年资本开支指引拆解：推理侧定制 ASIC 占比将超预期提升
+              </h3>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2 mb-3">
+                随着长上下文推理需求（Test-time Compute）成为新范式，HBM 内存带宽与单位 Token 能效比正取代单纯的训练算力峰值，成为新一轮硬件采购的核心评估指标。
+              </p>
+<div class="flex items-center justify-between gap-4">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest border border-outline-variant/30 font-mono-sm text-mono-sm text-outline">#AI算力</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest border border-outline-variant/30 font-mono-sm text-mono-sm text-outline">#CapEx</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest border border-outline-variant/30 font-mono-sm text-mono-sm text-outline">#ASIC</span>
+</div>
+<a class="font-label-md text-label-md text-on-surface hover:text-primary inline-flex items-center gap-1 transition-colors" href="#">
+<span>深度阅读</span>
+<span class="text-outline">→</span>
+</a>
+</div>
+</article>
+</div>
+</section>
+<!-- c) Curated YouTube Insights Row ("YouTube 深度脱水精选") -->
+<section class="space-y-3">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-primary">YouTube 深度脱水精选</h2>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">查看全部 →</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<!-- Video Card 1 -->
+<div class="bg-surface-container-low border border-outline-variant/40 rounded-lg overflow-hidden hover:bg-surface-container transition-colors group">
+<div class="relative aspect-video bg-surface-container-lowest overflow-hidden">
+<img class="w-full h-full object-cover opacity-85 group-hover:opacity-100 transition-opacity" data-alt="A minimalist dark-toned studio shot of a macroeconomics analyst desk with dual matte monitors displaying clean white line charts on a deep charcoal zinc background, soft overhead architectural lighting, corporate modern aesthetic, no neon colors, ultra-clean composition." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCky6lBixhYpy1hRJmIL_FeqZZfiNorfEW40WqSBH7LRxia4eeJaS4IDsHYFLMj3r_tA59vkVL11BoIvwg_yrYJ2c4RIfSfNAbq363NEnUcUBZEgawip3Sw7FKuHgJjKlOAsXITzKFmrWsi6CKd-r3MKIYZsRw0AFhtnwdJayuD3mPIThAjJlpp32ydmkYK1tlz-u0wFmgpRYrApATnuyOnfxCL1boQyJgXbjAlxahoi4FOIh02nOWTtfoAUu125TM"/>
+<span class="absolute bottom-2 right-2 px-1.5 py-0.5 rounded bg-surface-container-lowest/90 border border-outline-variant/40 font-mono-sm text-mono-sm text-primary tabular-nums">24:18</span>
+</div>
+<div class="p-3.5 space-y-1.5">
+<div class="font-label-sm text-label-sm text-outline">Forward Guidance</div>
+<h3 class="font-body-md text-body-md font-medium text-primary line-clamp-2">美债长端收益率定价逻辑重估：财政赤字与期限溢价的博弈</h3>
+</div>
+</div>
+<!-- Video Card 2 -->
+<div class="bg-surface-container-low border border-outline-variant/40 rounded-lg overflow-hidden hover:bg-surface-container transition-colors group">
+<div class="relative aspect-video bg-surface-container-lowest overflow-hidden">
+<img class="w-full h-full object-cover opacity-85 group-hover:opacity-100 transition-opacity" data-alt="A sleek dark-mode software engineering workspace showing clean monospace code and neural network node diagrams on an ultrawide display, matte black desk surface, subtle ambient lighting, minimalist zinc and off-white color palette, high-precision modern tech aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1q34XoKfyckYzgeUJBLxAdA4K1Id6cpBOzdMeGC1GwhAw8RaiP83dvMv6VIlBN0SEiVU9LwjiHWd2A0j_mPJ2sRUs0u80zyny1v9RQ7dG2EdgblDQzkfEZKr58o4sCR9eJS7j4ZiO1ZEi2kmc1-IJhRDKWurpZ1p5l4TdOOK0RPOB7ureCXBtIEg6JUGl0Wjo1Uf43kDg-tN1wLDW8EBOzAkBmjcc4t6aj95wW9Xx_sv_8NIAqpcb8ASBAVqNQI4"/>
+<span class="absolute bottom-2 right-2 px-1.5 py-0.5 rounded bg-surface-container-lowest/90 border border-outline-variant/40 font-mono-sm text-mono-sm text-primary tabular-nums">18:45</span>
+</div>
+<div class="p-3.5 space-y-1.5">
+<div class="font-label-sm text-label-sm text-outline">Latent Space</div>
+<h3 class="font-body-md text-body-md font-medium text-primary line-clamp-2">DeepSeek-R1 架构拆解：纯强化学习如何激发模型自我反思能力</h3>
+</div>
+</div>
+<!-- Video Card 3 -->
+<div class="bg-surface-container-low border border-outline-variant/40 rounded-lg overflow-hidden hover:bg-surface-container transition-colors group">
+<div class="relative aspect-video bg-surface-container-lowest overflow-hidden">
+<img class="w-full h-full object-cover opacity-85 group-hover:opacity-100 transition-opacity" data-alt="An abstract architectural visualization of global financial liquidity flows rendered in monochrome white and muted zinc gray geometric lines against a deep obsidian background, calm institutional precision, subtle depth, minimalist modern corporate style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbjjsQ3-XE_Tb0WTPTD8YRmD3_l9Kx8rocFdns8-G2n2v-NdWPQTuoNEaRCI_y4uobN02bcsxL-i_t-zVv6mg1GrHt9uW1DRDjTLVI8tPz8pv9OrXoUGxiZbnLn8Ujo7fv5Lt_pWS0W5yJsS6KrKXuQILiTx3mvKYNtn1OD0cAkJnsf-b-zzivaa3z5K1_-PfdnbCfUDpTl2WKxFYbgdJVR3EED663lbVnNE11P-FaQY0oLhVslz__Ciu6W737w1M"/>
+<span class="absolute bottom-2 right-2 px-1.5 py-0.5 rounded bg-surface-container-lowest/90 border border-outline-variant/40 font-mono-sm text-mono-sm text-primary tabular-nums">31:04</span>
+</div>
+<div class="p-3.5 space-y-1.5">
+<div class="font-label-sm text-label-sm text-outline">Bankless</div>
+<h3 class="font-body-md text-body-md font-medium text-primary line-clamp-2">RWA 与稳定币法案推进：传统机构资金入场的合规路径图</h3>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- RIGHT SIDEBAR (4 of 12 cols ~ 33%) -->
+<aside class="lg:col-span-4 space-y-6">
+<!-- a) "GitHub 飙升黑马 · AI/MCP" -->
+<section class="bg-surface-container-low border border-outline-variant/40 rounded-lg overflow-hidden">
+<div class="px-4 py-3.5 border-b border-outline-variant/40 flex items-center justify-between">
+<h2 class="font-title-md text-title-md font-semibold text-primary">GitHub 飙升黑马 · AI/MCP</h2>
+<span class="font-mono-sm text-mono-sm text-outline">24H</span>
+</div>
+<div class="divide-y divide-outline-variant/30">
+<div class="p-4 hover:bg-surface-container/60 transition-colors space-y-1.5">
+<div class="flex items-center justify-between gap-2">
+<span class="font-mono-md text-mono-md font-medium text-primary truncate">wrong-nebula/forma</span>
+<div class="flex items-center gap-1.5 shrink-0">
+<span class="px-1.5 py-0.5 rounded bg-surface-container-lowest border border-outline-variant/40 font-mono-sm text-mono-sm text-on-surface-variant">Rust</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-highest font-mono-sm text-mono-sm text-primary tabular-nums">★ 10.4k</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">超轻量级本地化 Agent 运行时，支持零配置 MCP 工具挂载。</p>
+</div>
+<div class="p-4 hover:bg-surface-container/60 transition-colors space-y-1.5">
+<div class="flex items-center justify-between gap-2">
+<span class="font-mono-md text-mono-md font-medium text-primary truncate">modelcontextprotocol/servers</span>
+<div class="flex items-center gap-1.5 shrink-0">
+<span class="px-1.5 py-0.5 rounded bg-surface-container-lowest border border-outline-variant/40 font-mono-sm text-mono-sm text-on-surface-variant">MIT</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-highest font-mono-sm text-mono-sm text-primary tabular-nums">★ 18.2k</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">官方维护的 MCP 标准服务器参考实现集合，涵盖数据库与搜索。</p>
+</div>
+<div class="p-4 hover:bg-surface-container/60 transition-colors space-y-1.5">
+<div class="flex items-center justify-between gap-2">
+<span class="font-mono-md text-mono-md font-medium text-primary truncate">vllm-project/vllm</span>
+<div class="flex items-center gap-1.5 shrink-0">
+<span class="px-1.5 py-0.5 rounded bg-surface-container-lowest border border-outline-variant/40 font-mono-sm text-mono-sm text-on-surface-variant">Apache</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-highest font-mono-sm text-mono-sm text-primary tabular-nums">★ 34.1k</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">高吞吐量 LLM 推理引擎，最新更新全面优化 FP8 量化吞吐。</p>
+</div>
+<div class="p-4 hover:bg-surface-container/60 transition-colors space-y-1.5">
+<div class="flex items-center justify-between gap-2">
+<span class="font-mono-md text-mono-md font-medium text-primary truncate">browser-use/browser-use</span>
+<div class="flex items-center gap-1.5 shrink-0">
+<span class="px-1.5 py-0.5 rounded bg-surface-container-lowest border border-outline-variant/40 font-mono-sm text-mono-sm text-on-surface-variant">MIT</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-highest font-mono-sm text-mono-sm text-primary tabular-nums">★ 22.8k</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">让 AI Agent 像人类一样精准操控无头浏览器完成复杂数据采集。</p>
+</div>
+</div>
+</section>
+<!-- b) "Polymarket 预测赔率异动" -->
+<section class="bg-surface-container-low border border-outline-variant/40 rounded-lg overflow-hidden">
+<div class="px-4 py-3.5 border-b border-outline-variant/40 flex items-center justify-between">
+<h2 class="font-title-md text-title-md font-semibold text-primary">Polymarket 预测赔率异动</h2>
+<span class="font-mono-sm text-mono-sm text-outline">LIVE</span>
+</div>
+<div class="divide-y divide-outline-variant/30">
+<div class="p-4 space-y-2.5">
+<div class="flex items-start justify-between gap-3">
+<p class="font-body-sm text-body-sm text-primary font-medium">美联储 2025 年 6 月议息会议降息 25bps</p>
+<span class="font-mono-md text-mono-md font-semibold text-secondary tabular-nums shrink-0">68%</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-lowest rounded-full overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 68%;"></div>
+</div>
+<div class="flex items-center justify-between font-mono-sm text-mono-sm text-outline tabular-nums">
+<span>24h 成交量: $4.2M</span>
+<span class="text-secondary">+6.4%</span>
+</div>
+</div>
+<div class="p-4 space-y-2.5">
+<div class="flex items-start justify-between gap-3">
+<p class="font-body-sm text-body-sm text-primary font-medium">BTC 本季度内突破 $110,000 关口</p>
+<span class="font-mono-md text-mono-md font-semibold text-primary tabular-nums shrink-0">44%</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-lowest rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 44%;"></div>
+</div>
+<div class="flex items-center justify-between font-mono-sm text-mono-sm text-outline tabular-nums">
+<span>24h 成交量: $8.7M</span>
+<span class="text-secondary">+2.1%</span>
+</div>
+</div>
+<div class="p-4 space-y-2.5">
+<div class="flex items-start justify-between gap-3">
+<p class="font-body-sm text-body-sm text-primary font-medium">美国年内通过稳定币联邦监管框架</p>
+<span class="font-mono-md text-mono-md font-semibold text-primary tabular-nums shrink-0">76%</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-lowest rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 76%;"></div>
+</div>
+<div class="flex items-center justify-between font-mono-sm text-mono-sm text-outline tabular-nums">
+<span>24h 成交量: $1.9M</span>
+<span class="text-error">-1.5%</span>
+</div>
+</div>
+</div>
+</section>
+<!-- c) "跨平台宝藏 KOL 雷达" -->
+<section class="bg-surface-container-low border border-outline-variant/40 rounded-lg overflow-hidden">
+<div class="px-4 py-3.5 border-b border-outline-variant/40 flex items-center justify-between">
+<h2 class="font-title-md text-title-md font-semibold text-primary">跨平台宝藏 KOL 雷达</h2>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary" href="#">全部 →</a>
+</div>
+<div class="divide-y divide-outline-variant/30">
+<div class="p-4 hover:bg-surface-container/60 transition-colors flex items-start gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest border border-outline-variant/50 flex items-center justify-center font-mono-sm text-mono-sm font-medium text-primary shrink-0">
+                LH
+              </div>
+<div class="space-y-1 min-w-0 flex-1">
+<div class="flex items-center justify-between gap-2">
+<div class="flex items-center gap-1.5 truncate">
+<span class="font-body-sm text-body-sm font-semibold text-primary">Luke Gromen</span>
+<span class="font-mono-sm text-mono-sm text-outline">@LukeGromen</span>
+</div>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-lowest border border-outline-variant/40 font-mono-sm text-mono-sm text-on-surface-variant shrink-0">X</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">宏观美股</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">长期追踪美国财政赤字与主权债务流动性周期。</p>
+</div>
+</div>
+<div class="p-4 hover:bg-surface-container/60 transition-colors flex items-start gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest border border-outline-variant/50 flex items-center justify-center font-mono-sm text-mono-sm font-medium text-primary shrink-0">
+                SW
+              </div>
+<div class="space-y-1 min-w-0 flex-1">
+<div class="flex items-center justify-between gap-2">
+<div class="flex items-center gap-1.5 truncate">
+<span class="font-body-sm text-body-sm font-semibold text-primary">Simon Willison</span>
+<span class="font-mono-sm text-mono-sm text-outline">@simonw</span>
+</div>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-lowest border border-outline-variant/40 font-mono-sm text-mono-sm text-on-surface-variant shrink-0">GitHub</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">AI极客</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">开源大模型工程化落地与 CLI 工具链一线评测。</p>
+</div>
+</div>
+<div class="p-4 hover:bg-surface-container/60 transition-colors flex items-start gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest border border-outline-variant/50 flex items-center justify-center font-mono-sm text-mono-sm font-medium text-primary shrink-0">
+                AC
+              </div>
+<div class="space-y-1 min-w-0 flex-1">
+<div class="flex items-center justify-between gap-2">
+<div class="flex items-center gap-1.5 truncate">
+<span class="font-body-sm text-body-sm font-semibold text-primary">Arthur Hayes</span>
+<span class="font-mono-sm text-mono-sm text-outline">@CryptoHayes</span>
+</div>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-lowest border border-outline-variant/40 font-mono-sm text-mono-sm text-on-surface-variant shrink-0">X</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">加密宏观</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">央行资产负债表扩张与加密风险资产联动推演。</p>
+</div>
+</div>
+</div>
+</section>
+<!-- d) "算力羊毛 & 开发者赋能" -->
+<section class="bg-surface-container-low border border-outline-variant/40 rounded-lg p-4 space-y-3">
+<div class="flex items-center justify-between">
+<h2 class="font-title-md text-title-md font-semibold text-primary">算力羊毛 &amp; 开发者赋能</h2>
+<span class="px-2 py-0.5 rounded bg-secondary/10 text-secondary font-mono-sm text-mono-sm border border-secondary/20">已验证</span>
+</div>
+<div class="space-y-2.5">
+<div class="p-3 rounded-lg bg-surface-container-lowest border border-outline-variant/30 space-y-1">
+<div class="flex items-center justify-between">
+<span class="font-body-sm text-body-sm font-medium text-primary">Cloudflare Workers AI</span>
+<span class="font-mono-sm text-mono-sm text-secondary">10,000 Neurons/天</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">免费调用 Llama-3.3-70B 与 DeepSeek 蒸馏模型，零冷启动。</p>
+</div>
+<div class="p-3 rounded-lg bg-surface-container-lowest border border-outline-variant/30 space-y-1">
+<div class="flex items-center justify-between">
+<span class="font-body-sm text-body-sm font-medium text-primary">Google AI Studio API</span>
+<span class="font-mono-sm text-mono-sm text-secondary">15 RPM 免费</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Gemini 2.5 Pro 实验版开放 1M 上下文免费开发者额度。</p>
+</div>
+</div>
+</section>
+</aside>
+</div>
+</main>
+</body></html>

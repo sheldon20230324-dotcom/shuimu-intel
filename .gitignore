@@ -1,0 +1,28 @@
+# Secrets & Environment
+.env
+.env.*
+!.env.example
+
+# Local SQLite databases & backups
+*.db
+*.db-wal
+*.db-shm
+*.bak
+
+# Personal synced reports & runtime data
+drive_inbox/
+drive_sync/
+inbox/
+*.log
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

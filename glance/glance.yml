@@ -1,0 +1,388 @@
+server:
+  host: 127.0.0.1
+  port: 8767
+  assets-path: /opt/apps/glance/assets
+
+theme:
+  background-color: 222 30 4
+  contrast-multiplier: 1.25
+  primary-color: 199 89 60
+  positive-color: 160 84 45
+  negative-color: 350 89 65
+  custom-css-file: /assets/worldmonitor.css
+
+pages:
+  - name: 水木情报局 · 作战大厅
+    slug: home
+    columns:
+      # ========== 左栏：时钟 + 实时走势图 + 情绪温度计 + 算力羊毛 ==========
+      - size: small
+        widgets:
+          - type: clock
+            title: 全球作战时钟
+            hour-format: 24h
+            timezones:
+              - timezone: Asia/Shanghai
+                label: 北京 CST
+              - timezone: America/New_York
+                label: 纽约美股 EST
+              - timezone: UTC
+                label: 国际标准 UTC
+
+          - type: markets
+            title: 全球市场脉搏 · MARKETS
+            markets:
+              - symbol: BTC-USD
+                name: Bitcoin
+              - symbol: ETH-USD
+                name: Ethereum
+              - symbol: SOL-USD
+                name: Solana
+              - symbol: SPY
+                name: S&P 500
+              - symbol: QQQ
+                name: Nasdaq 100
+              - symbol: NVDA
+                name: NVIDIA
+              - symbol: GLD
+                name: 黄金 ETF
+              - symbol: TLT
+                name: 20Y美债 ETF
+
+          - type: custom-api
+            title: 市场多空情绪温度计
+            cache: 2m
+            url: http://127.0.0.1:8766/sm-api/glance/sentiment
+            template: |
+              {{ if eq .Response.StatusCode 200 }}
+                <div class="wm-sentiment-box">
+                  <div class="flex justify-between items-center margin-bottom-10">
+                    <span class="size-h5 color-subdue">当前态势</span>
+                    <span class="wm-badge wm-badge-amber">{{ .JSON.String "label" }} · {{ .JSON.Int "score" }}/100</span>
+                  </div>
+                  <div class="wm-gauge-track">
+                    <div class="wm-gauge-dot" style="left: {{ .JSON.Int "score" }}%;"></div>
+                  </div>
+                  <p class="size-h5 color-paragraph margin-top-10">{{ .JSON.String "note" }}</p>
+                  <div class="wm-kpi-row margin-top-12">
+                    <div class="wm-kpi">
+                      <div class="wm-kpi-n">{{ .JSON.Int "total_published" }}</div>
+                      <div class="wm-kpi-l">已洗情报</div>
+                    </div>
+                    <div class="wm-kpi">
+                      <div class="wm-kpi-n color-positive">{{ .JSON.Int "high_score_count" }}</div>
+                      <div class="wm-kpi-l">8分+精选</div>
+                    </div>
+                    <div class="wm-kpi">
+                      <div class="wm-kpi-n color-primary">{{ .JSON.Int "kol_count" }}</div>
+                      <div class="wm-kpi-l">宝藏KOL</div>
+                    </div>
+                  </div>
+                </div>
+              {{ else }}
+                <p class="color-negative">情绪服务暂未响应</p>
+              {{ end }}
+
+          - type: custom-api
+            title: 算力羊毛 & 开发者赋能
+            cache: 5m
+            url: http://127.0.0.1:8766/sm-api/glance/intel?category=deals&limit=6
+            template: |
+              {{ if eq .Response.StatusCode 200 }}
+                {{ $items := .JSON.Array "items" }}
+                {{ if eq (len $items) 0 }}
+                  <p class="size-h5 color-subdue">今日暂无新增限时算力优惠，可通过右下角「投料台」导入。</p>
+                {{ else }}
+                  <ul class="list list-gap-10">
+                    {{ range $items }}
+                      <li class="wm-intel-row">
+                        <div class="flex justify-between items-center gap-5">
+                          <span class="wm-badge wm-badge-violet">{{ .String "validity_window" }}</span>
+                          <span class="wm-score">{{ .String "score_fmt" }}</span>
+                        </div>
+                        <a class="size-h4 color-highlight block margin-top-5" href="{{ .String "source_url" }}" target="_blank" rel="noopener">{{ .String "title" }}</a>
+                        <p class="size-h5 color-subdue margin-top-3">{{ .String "summary" }}</p>
+                      </li>
+                    {{ end }}
+                  </ul>
+                {{ end }}
+              {{ else }}
+                <p class="color-negative">加载失败</p>
+              {{ end }}
+
+      # ========== 中栏：清洗改写战况流（多Tab）+ 油管视频墙 + 一手直连雷达 ==========
+      - size: full
+        widgets:
+          - type: group
+            widgets:
+              - type: custom-api
+                title: 精选战况流 · ALL
+                cache: 1m
+                url: http://127.0.0.1:8766/sm-api/glance/intel?category=all&limit=18
+                template: |
+                  {{ if eq .Response.StatusCode 200 }}
+                    {{ $items := .JSON.Array "items" }}
+                    {{ if eq (len $items) 0 }}
+                      <div class="wm-empty-callout">
+                        <div class="size-h4 color-highlight">等待首批 AI 清洗改写情报入库</div>
+                        <p class="size-h5 color-subdue margin-top-5">下方「YouTube 精选」「Hacker News」「AI 大厂官博」「宏观快讯」已全部实时在线；配置好清洗引擎或前往 <a href="/sm-admin" class="color-primary">/sm-admin 私密投料台</a> 粘贴 GrokBot / Gemini 报告后，精选中文战况将自动展示于此。</p>
+                      </div>
+                    {{ else }}
+                      <ul class="list list-gap-12 collapsible-container" data-collapse-after="8">
+                        {{ range $items }}
+                          <li class="wm-intel-row">
+                            <div class="flex justify-between items-center gap-8 flex-wrap">
+                              <div class="flex items-center gap-5 flex-wrap">
+                                <span class="wm-badge {{ .String "badge_cls" }}">{{ .String "credibility_badge" }}</span>
+                                <span class="wm-tag">{{ .String "category_label" }}</span>
+                                <span class="size-h6 color-subdue">{{ .String "source_name" }}</span>
+                                <span class="size-h6 color-subdue">· {{ .String "time_label" }}</span>
+                              </div>
+                              <span class="wm-score">{{ .String "score_fmt" }}</span>
+                            </div>
+                            <details class="wm-details margin-top-5">
+                              <summary class="wm-summary-title">{{ .String "title" }}</summary>
+                              <p class="size-h5 color-paragraph margin-top-7">{{ .String "summary" }}</p>
+                              <div class="wm-body-pre margin-top-7">{{ .String "body_md" }}</div>
+                              {{ if ne (.String "source_url") "" }}
+                                <div class="margin-top-7">
+                                  <a class="size-h5 color-primary" href="{{ .String "source_url" }}" target="_blank" rel="noopener">直达原始信源核验 ↗</a>
+                                </div>
+                              {{ end }}
+                            </details>
+                            <p class="size-h5 color-subdue margin-top-3">{{ .String "summary" }}</p>
+                          </li>
+                        {{ end }}
+                      </ul>
+                    {{ end }}
+                  {{ else }}
+                    <p class="color-negative">无法连接清洗后端</p>
+                  {{ end }}
+
+              - type: custom-api
+                title: 宏观与交易
+                cache: 1m
+                url: http://127.0.0.1:8766/sm-api/glance/intel?category=macro&limit=18
+                template: |
+                  {{ $items := .JSON.Array "items" }}
+                  {{ if eq (len $items) 0 }}
+                    <p class="size-h5 color-subdue">暂无已清洗的宏观与交易条目，请在 <a href="/sm-admin" class="color-primary">/sm-admin</a> 投料 GrokBot / Gemini 宏观报告。</p>
+                  {{ else }}
+                    <ul class="list list-gap-12">
+                      {{ range $items }}
+                        <li class="wm-intel-row">
+                          <div class="flex justify-between items-center gap-8">
+                            <span class="wm-badge {{ .String "badge_cls" }}">{{ .String "credibility_badge" }}</span>
+                            <span class="wm-score">{{ .String "score_fmt" }}</span>
+                          </div>
+                          <details class="wm-details margin-top-5">
+                            <summary class="wm-summary-title">{{ .String "title" }}</summary>
+                            <div class="wm-body-pre margin-top-7">{{ .String "body_md" }}</div>
+                            {{ if ne (.String "source_url") "" }}
+                              <div class="margin-top-7"><a class="size-h5 color-primary" href="{{ .String "source_url" }}" target="_blank" rel="noopener">原始出处 ↗</a></div>
+                            {{ end }}
+                          </details>
+                          <p class="size-h5 color-subdue margin-top-3">{{ .String "summary" }}</p>
+                        </li>
+                      {{ end }}
+                    </ul>
+                  {{ end }}
+
+              - type: custom-api
+                title: AI 与开源
+                cache: 1m
+                url: http://127.0.0.1:8766/sm-api/glance/intel?category=ai_dev&limit=18
+                template: |
+                  {{ $items := .JSON.Array "items" }}
+                  {{ if eq (len $items) 0 }}
+                    <p class="size-h5 color-subdue">暂无已清洗的 AI 与开源条目。</p>
+                  {{ else }}
+                    <ul class="list list-gap-12">
+                      {{ range $items }}
+                        <li class="wm-intel-row">
+                          <div class="flex justify-between items-center gap-8">
+                            <span class="wm-badge {{ .String "badge_cls" }}">{{ .String "credibility_badge" }}</span>
+                            <span class="wm-score">{{ .String "score_fmt" }}</span>
+                          </div>
+                          <details class="wm-details margin-top-5">
+                            <summary class="wm-summary-title">{{ .String "title" }}</summary>
+                            <div class="wm-body-pre margin-top-7">{{ .String "body_md" }}</div>
+                            {{ if ne (.String "source_url") "" }}
+                              <div class="margin-top-7"><a class="size-h5 color-primary" href="{{ .String "source_url" }}" target="_blank" rel="noopener">原始出处 ↗</a></div>
+                            {{ end }}
+                          </details>
+                          <p class="size-h5 color-subdue margin-top-3">{{ .String "summary" }}</p>
+                        </li>
+                      {{ end }}
+                    </ul>
+                  {{ end }}
+
+              - type: custom-api
+                title: 中长线框架 (2W~3M)
+                cache: 2m
+                url: http://127.0.0.1:8766/sm-api/glance/intel?category=deep_report&limit=15
+                template: |
+                  {{ $items := .JSON.Array "items" }}
+                  {{ if eq (len $items) 0 }}
+                    <p class="size-h5 color-subdue">暂无中长线耐看深度研报，投料 Grok/Gemini 深度框架报告后将长期沉淀于此。</p>
+                  {{ else }}
+                    <ul class="list list-gap-12">
+                      {{ range $items }}
+                        <li class="wm-intel-row">
+                          <div class="flex justify-between items-center gap-8">
+                            <div class="flex items-center gap-5">
+                              <span class="wm-badge wm-badge-cyan">{{ .String "validity_window" }}</span>
+                              <span class="wm-badge {{ .String "badge_cls" }}">{{ .String "credibility_badge" }}</span>
+                            </div>
+                            <span class="wm-score">{{ .String "score_fmt" }}</span>
+                          </div>
+                          <details class="wm-details margin-top-5">
+                            <summary class="wm-summary-title">{{ .String "title" }}</summary>
+                            <div class="wm-body-pre margin-top-7">{{ .String "body_md" }}</div>
+                            {{ if ne (.String "source_url") "" }}
+                              <div class="margin-top-7"><a class="size-h5 color-primary" href="{{ .String "source_url" }}" target="_blank" rel="noopener">原文研报 ↗</a></div>
+                            {{ end }}
+                          </details>
+                          <p class="size-h5 color-subdue margin-top-3">{{ .String "summary" }}</p>
+                        </li>
+                      {{ end }}
+                    </ul>
+                  {{ end }}
+
+          - type: videos
+            title: YouTube 财经与 AI 极客前沿视频
+            channels:
+              - UCawZsQWqfGSbCI5yjkdVkTA # Matthew Berman
+              - UCsBjURrPoezykLs9EqgamOA # Fireship
+              - UCRvqjQPSeaWn-uEx-w0XOIg # Benjamin Cowen
+              - UCbfYPyITQ-7l4upoX8nvctg # Two Minute Papers
+            limit: 12
+            collapse-after-rows: 1
+
+          - type: group
+            widgets:
+              - type: hacker-news
+                title: Hacker News 硬核热榜
+                limit: 14
+                collapse-after: 6
+
+              - type: rss
+                title: AI 大厂一手官博
+                limit: 14
+                collapse-after: 6
+                cache: 15m
+                feeds:
+                  - url: https://openai.com/news/rss.xml
+                    title: OpenAI
+                  - url: https://blog.cloudflare.com/rss/
+                    title: Cloudflare
+                  - url: https://deepmind.google/blog/rss.xml
+                    title: DeepMind
+                  - url: https://huggingface.co/blog/feed.xml
+                    title: HuggingFace
+                  - url: https://simonwillison.net/atom/everything/
+                    title: Simon Willison
+
+              - type: rss
+                title: 宏观央行与加密快讯
+                limit: 14
+                collapse-after: 6
+                cache: 15m
+                feeds:
+                  - url: https://www.federalreserve.gov/feeds/press_all.xml
+                    title: 美联储
+                  - url: https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664
+                    title: CNBC Markets
+                  - url: https://www.coindesk.com/arc/outboundfeeds/rss/
+                    title: CoinDesk
+                  - url: https://cointelegraph.com/rss
+                    title: Cointelegraph
+
+      # ========== 右栏：Polymarket + GitHub 飙升黑马 + KOL 雷达 + 投料入口 ==========
+      - size: small
+        widgets:
+          - type: custom-api
+            title: Polymarket 预测市场异动
+            cache: 5m
+            url: http://127.0.0.1:8766/sm-api/glance/polymarket
+            template: |
+              {{ if eq .Response.StatusCode 200 }}
+                <ul class="list list-gap-10">
+                  {{ range .JSON.Array "items" }}
+                    <li class="wm-poly-row">
+                      <a class="size-h5 color-highlight block" href="{{ .String "url" }}" target="_blank" rel="noopener">{{ .String "value" }}</a>
+                      <div class="flex justify-between items-center margin-top-3">
+                        <span class="size-h6 color-subdue">{{ .String "source" }}</span>
+                        <span class="wm-badge wm-badge-cyan">{{ .String "change" }}</span>
+                      </div>
+                    </li>
+                  {{ end }}
+                </ul>
+              {{ else }}
+                <p class="color-subdue size-h5">加载中...</p>
+              {{ end }}
+
+          - type: custom-api
+            title: GitHub 飙升黑马 · AI/MCP
+            cache: 15m
+            url: http://127.0.0.1:8766/sm-api/glance/github
+            template: |
+              {{ if eq .Response.StatusCode 200 }}
+                <ul class="list list-gap-10 collapsible-container" data-collapse-after="5">
+                  {{ range .JSON.Array "items" }}
+                    <li class="wm-intel-row">
+                      <div class="flex justify-between items-center gap-5">
+                        <a class="size-h5 color-primary font-bold" href="{{ .String "url" }}" target="_blank" rel="noopener">{{ .String "repo" }}</a>
+                        <span class="wm-badge wm-badge-emerald">★ {{ .Int "stars" }}</span>
+                      </div>
+                      <p class="size-h5 color-subdue margin-top-3">{{ .String "desc" }}</p>
+                      <div class="size-h6 color-subdue margin-top-3">{{ .String "language" }} · {{ .String "license" }}</div>
+                    </li>
+                  {{ end }}
+                </ul>
+              {{ else }}
+                <p class="color-subdue size-h5">加载中...</p>
+              {{ end }}
+
+          - type: custom-api
+            title: 跨平台宝藏 KOL 雷达
+            cache: 5m
+            url: http://127.0.0.1:8766/sm-api/glance/kols
+            template: |
+              {{ if eq .Response.StatusCode 200 }}
+                {{ $items := .JSON.Array "items" }}
+                {{ if eq (len $items) 0 }}
+                  <p class="size-h5 color-subdue">投料 GrokBot / Gemini 周度 KOL 猎头报告后自动收录并评级。</p>
+                {{ else }}
+                  <ul class="list list-gap-10 collapsible-container" data-collapse-after="5">
+                    {{ range $items }}
+                      <li class="wm-intel-row">
+                        <div class="flex justify-between items-center gap-5">
+                          <span class="size-h5 color-highlight font-bold">{{ .String "name" }} <span class="color-primary">{{ .String "handle" }}</span></span>
+                          <span class="wm-badge wm-badge-amber">{{ .String "platform" }}</span>
+                        </div>
+                        <p class="size-h5 color-subdue margin-top-3">{{ .String "quality_note" }}</p>
+                        <div class="flex justify-between items-center margin-top-3 size-h6">
+                          <span class="color-subdue">{{ .String "track" }} · {{ .String "followers" }}</span>
+                          {{ if ne (.String "profile_url") "" }}
+                            <a class="color-primary" href="{{ .String "profile_url" }}" target="_blank" rel="noopener">主页 ↗</a>
+                          {{ end }}
+                        </div>
+                      </li>
+                    {{ end }}
+                  </ul>
+                {{ end }}
+              {{ else }}
+                <p class="color-subdue size-h5">加载失败</p>
+              {{ end }}
+
+          - type: custom-api
+            title: 水木情报局 · 运维与投料
+            cache: 1m
+            url: http://127.0.0.1:8766/sm-api/glance/sentiment
+            template: |
+              <div class="wm-admin-box">
+                <a class="wm-admin-btn" href="/sm-admin">⚙ 打开私密投料与审核后台 (/sm-admin)</a>
+                <p class="size-h6 color-subdue margin-top-10">最近自动采集：{{ .JSON.String "last_auto_run" }}</p>
+                <p class="size-h6 color-subdue margin-top-7">免责声明：本站内容均基于公开市场与技术信息重构整理，仅供研究参考，不构成任何投资或交易建议。</p>
+              </div>

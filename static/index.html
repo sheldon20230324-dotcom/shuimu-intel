@@ -1,0 +1,3420 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GoogleHydrogen精选</title>
+  <style>
+    :root {
+      --bg-page: #ffffff;
+      --bg-card: rgba(255, 255, 255, 0.80);
+      --bg-card-hover: rgba(255, 255, 255, 0.98);
+      --bg-summary: rgba(241, 245, 252, 0.80);
+      --bg-chip: rgba(241, 245, 252, 0.92);
+      --border-subtle: rgba(15, 23, 42, 0.085);
+      --border-hover: rgba(26, 115, 232, 0.36);
+      --text-primary: #202124;
+      --text-secondary: #5f6368;
+      --text-muted: #80868b;
+      --dot-color: rgba(32, 33, 36, 0.07);
+      --google-blue: #1a73e8;
+      --google-red: #ea4335;
+      --google-yellow: #fbbc05;
+      --google-green: #1e8e3e;
+      --yt-red: #ff0033;
+      --pill-bg: rgba(255, 255, 255, 0.86);
+      --blob-opacity: 0.23;
+      --active-halo-opacity: 0.21;
+      --card-shadow: 0 4px 18px -6px rgba(32, 33, 36, 0.07);
+      --card-shadow-hover: 0 14px 32px -10px rgba(26, 115, 232, 0.16);
+      --promo-bg: linear-gradient(135deg, rgba(255, 248, 236, 0.92) 0%, rgba(238, 245, 255, 0.92) 55%, rgba(236, 252, 243, 0.92) 100%);
+      --promo-border: rgba(249, 115, 22, 0.24);
+    }
+
+    html[data-theme="dark"] {
+      --bg-page: #0b0d12;
+      --bg-card: rgba(24, 29, 41, 0.74);
+      --bg-card-hover: rgba(32, 39, 56, 0.94);
+      --bg-summary: rgba(15, 19, 28, 0.80);
+      --bg-chip: rgba(30, 36, 51, 0.86);
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --border-hover: rgba(138, 180, 248, 0.45);
+      --text-primary: #f1f3f4;
+      --text-secondary: #9aa0a6;
+      --text-muted: #747b84;
+      --dot-color: rgba(255, 255, 255, 0.055);
+      --google-blue: #8ab4f8;
+      --google-red: #f28b82;
+      --google-yellow: #fdd663;
+      --google-green: #81c995;
+      --pill-bg: rgba(24, 28, 38, 0.82);
+      --blob-opacity: 0.19;
+      --active-halo-opacity: 0.25;
+      --card-shadow: 0 6px 22px -8px rgba(0, 0, 0, 0.45);
+      --card-shadow-hover: 0 16px 36px -10px rgba(0, 0, 0, 0.68);
+      --promo-bg: linear-gradient(135deg, rgba(48, 28, 16, 0.76) 0%, rgba(20, 30, 52, 0.82) 55%, rgba(16, 40, 30, 0.76) 100%);
+      --promo-border: rgba(251, 188, 5, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: "Google Sans", "Product Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.35s ease, color 0.35s ease;
+      overflow-x: hidden;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ================= Google 风格氛围背景层 ================= */
+    .bg-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .bg-dots {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(var(--dot-color) 1.15px, transparent 1.15px);
+      background-size: 28px 28px;
+      mask-image: radial-gradient(circle at 38% 28%, rgba(0, 0, 0, 1) 25%, rgba(0, 0, 0, 0.14) 86%);
+      -webkit-mask-image: radial-gradient(circle at 38% 28%, rgba(0, 0, 0, 1) 25%, rgba(0, 0, 0, 0.14) 86%);
+    }
+
+    .aurora-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(95px);
+      opacity: var(--blob-opacity);
+      will-change: transform;
+      transition: opacity 0.4s ease;
+    }
+
+    .blob-blue {
+      width: 42vw;
+      height: 42vw;
+      max-width: 600px;
+      max-height: 600px;
+      top: -16%;
+      right: -8%;
+      background: radial-gradient(circle, #4285f4 0%, rgba(66, 133, 244, 0) 70%);
+      animation: floatA 18s ease-in-out infinite alternate;
+    }
+
+    .blob-red {
+      width: 36vw;
+      height: 36vw;
+      max-width: 500px;
+      max-height: 500px;
+      top: -14%;
+      left: -8%;
+      background: radial-gradient(circle, #ea4335 0%, rgba(234, 67, 53, 0) 70%);
+      animation: floatB 22s ease-in-out infinite alternate;
+    }
+
+    .blob-yellow {
+      width: 34vw;
+      height: 34vw;
+      max-width: 460px;
+      max-height: 460px;
+      bottom: -14%;
+      left: 6%;
+      background: radial-gradient(circle, #fbbc05 0%, rgba(251, 188, 5, 0) 70%);
+      animation: floatC 20s ease-in-out infinite alternate;
+    }
+
+    .blob-green {
+      width: 38vw;
+      height: 38vw;
+      max-width: 540px;
+      max-height: 540px;
+      bottom: -16%;
+      right: 4%;
+      background: radial-gradient(circle, #34a853 0%, rgba(52, 168, 83, 0) 70%);
+      animation: floatA 24s ease-in-out infinite alternate-reverse;
+    }
+
+    .center-ambient-halo {
+      position: absolute;
+      left: 26%;
+      top: 24%;
+      width: 560px;
+      height: 560px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--live-rgb, rgba(66, 133, 244, 0.50)) 0%, transparent 65%);
+      filter: blur(76px);
+      opacity: var(--active-halo-opacity);
+      transition: opacity 0.4s ease;
+    }
+
+    @keyframes floatA {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-26px, 22px) scale(1.07); }
+    }
+    @keyframes floatB {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(30px, 18px) scale(1.06); }
+    }
+    @keyframes floatC {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(20px, -24px) scale(1.09); }
+    }
+
+    /* ================= 右上角极简主题切换 ================= */
+    .floating-controls {
+      position: fixed;
+      top: 16px;
+      right: clamp(16px, 3vw, 32px);
+      z-index: 40;
+    }
+
+    .theme-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--pill-bg);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: var(--card-shadow);
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+    .theme-switch:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-1px);
+    }
+
+    /* ================= 主页面容器 ================= */
+    .page-shell {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 1340px;
+      margin: 0 auto;
+      padding: clamp(20px, 3vh, 36px) clamp(18px, 2.8vw, 36px) 64px;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(22px, 3.2vh, 32px);
+    }
+
+    /* ================= 一、首屏双栏：左大 Logo + 文字 | 右 5 条最有用 ================= */
+    .top-hero-row {
+      display: grid;
+      grid-template-columns: minmax(320px, 41%) minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(24px, 3.8vw, 52px);
+    }
+
+    .brand-column {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .eyebrow-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--pill-bg);
+      backdrop-filter: blur(12px);
+      box-shadow: var(--card-shadow);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+
+    .eyebrow-dot {
+      width: 7.5px;
+      height: 7.5px;
+      border-radius: 50%;
+      background-color: #4285f4;
+      box-shadow: 0 0 10px currentColor;
+      transition: background-color 0.2s ease;
+    }
+
+    .hero-logo-wrap {
+      position: relative;
+      width: clamp(250px, 23vw, 326px);
+      height: clamp(250px, 23vw, 326px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+      margin-bottom: 14px;
+    }
+
+    .logo-floor-shadow {
+      position: absolute;
+      bottom: -4px;
+      width: 54%;
+      height: 22px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(15, 23, 42, 0.18) 0%, transparent 72%);
+      filter: blur(7px);
+      pointer-events: none;
+    }
+    html[data-theme="dark"] .logo-floor-shadow {
+      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.62) 0%, transparent 72%);
+    }
+
+    .hero-copy {
+      max-width: 420px;
+    }
+
+    .hero-title {
+      font-size: clamp(26px, 2.6vw, 35px);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.24;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .hero-title-accent {
+      background: linear-gradient(90deg, #4285f4 0%, #ea4335 36%, #fbbc05 68%, #34a853 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 14px;
+      line-height: 1.66;
+      color: var(--text-secondary);
+    }
+
+    .news-column {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 2px;
+      flex-wrap: wrap;
+    }
+
+    .section-title-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+
+    .google-mini-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .google-mini-dots span {
+      width: 6.5px;
+      height: 6.5px;
+      border-radius: 50%;
+    }
+
+    .section-heading {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+    }
+
+    .section-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .more-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5.5px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--pill-bg);
+      color: var(--google-blue);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      transition: transform 0.16s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+      flex-shrink: 0;
+    }
+    .more-btn:hover {
+      border-color: var(--border-hover);
+      background: var(--bg-card-hover);
+      transform: translateY(-1px);
+      box-shadow: var(--card-shadow);
+    }
+
+    .news-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .news-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 14px 16px;
+      border-radius: 17px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: var(--card-shadow);
+      text-decoration: none;
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.2s ease,
+                  background-color 0.2s ease,
+                  box-shadow 0.2s ease;
+    }
+
+    .news-card:hover {
+      transform: translateX(-4px) translateY(-1px);
+      background: var(--bg-card-hover);
+      border-color: var(--accent-color, var(--border-hover));
+      box-shadow: var(--card-shadow-hover);
+    }
+
+    .news-rank {
+      width: 28px;
+      height: 28px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12.5px;
+      font-weight: 700;
+      flex-shrink: 0;
+      color: var(--accent-color, #4285f4);
+      background: color-mix(in srgb, var(--accent-color, #4285f4) 12%, transparent);
+    }
+
+    .news-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .news-title {
+      font-size: 14.5px;
+      font-weight: 500;
+      line-height: 1.44;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .news-meta {
+      margin-top: 3px;
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .news-tag {
+      font-weight: 500;
+      color: var(--accent-color, var(--google-blue));
+    }
+
+    .news-arrow {
+      flex-shrink: 0;
+      font-size: 15px;
+      color: var(--text-muted);
+      opacity: 0.55;
+      transition: transform 0.2s ease, opacity 0.2s ease, color 0.2s ease;
+    }
+
+    .news-card:hover .news-arrow {
+      opacity: 1;
+      color: var(--accent-color, var(--google-blue));
+      transform: translateX(3px);
+    }
+
+    /* ================= 二、算力羊毛（极简后端字段 + 轻营销吸睛视觉 + 二级页入口） ================= */
+    .promo-section {
+      position: relative;
+      border-radius: 22px;
+      padding: 16px 20px 18px;
+      background: var(--promo-bg);
+      border: 1px solid var(--promo-border);
+      box-shadow: 0 12px 30px -12px rgba(249, 115, 22, 0.14);
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      overflow: hidden;
+    }
+
+    .promo-section::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #ea4335 0%, #fbbc05 34%, #34a853 68%, #4285f4 100%);
+    }
+
+    .promo-badge-hot {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ea4335, #f97316);
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 700;
+      box-shadow: 0 4px 12px -2px rgba(234, 67, 53, 0.40);
+    }
+
+    .promo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .promo-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 15px 16px;
+      border-radius: 16px;
+      background: var(--bg-card-hover);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--card-shadow);
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.2s ease,
+                  box-shadow 0.2s ease;
+    }
+
+    .promo-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--promo-accent, #f97316);
+      box-shadow: 0 14px 28px -10px color-mix(in srgb, var(--promo-accent, #f97316) 24%, transparent);
+    }
+
+    .promo-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .promo-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2.5px 9px;
+      border-radius: 999px;
+      color: var(--promo-accent, #ea4335);
+      background: color-mix(in srgb, var(--promo-accent, #ea4335) 13%, transparent);
+    }
+
+    .promo-time {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .promo-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.42;
+      margin-top: 2px;
+    }
+
+    .promo-summary {
+      font-size: 12.5px;
+      line-height: 1.54;
+      color: var(--text-secondary);
+    }
+
+    .promo-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border-subtle);
+    }
+
+    .promo-cta-link {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--promo-accent, #ea4335);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: transform 0.16s ease;
+    }
+    .promo-card:hover .promo-cta-link {
+      transform: translateX(3px);
+    }
+
+    /* ================= 三、X 平台精选栏（与首页风格统一的现代玻璃质感 + X 标志性深邃黑蓝配色） ================= */
+    .x-modern-section {
+      position: relative;
+      border-radius: 24px;
+      padding: 18px 20px 20px;
+      background: radial-gradient(circle at 14% 0%, rgba(29, 155, 240, 0.22) 0%, transparent 45%),
+                  radial-gradient(circle at 90% 100%, rgba(29, 155, 240, 0.14) 0%, transparent 48%),
+                  linear-gradient(145deg, #0b0e13 0%, #050608 100%);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      color: #eff3f4;
+      box-shadow: 0 16px 38px -14px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overflow: hidden;
+    }
+
+    /* 与首页背景呼应的极细腻点阵 */
+    .x-modern-section::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+      background-size: 24px 24px;
+      pointer-events: none;
+      opacity: 0.65;
+    }
+
+    .x-modern-section > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .x-modern-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .x-brand-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .x-logo-pill {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: rgba(29, 155, 240, 0.16);
+      border: 1px solid rgba(29, 155, 240, 0.34);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .x-heading {
+      font-size: 16px;
+      font-weight: 700;
+      color: #f7f9f9;
+      letter-spacing: -0.01em;
+    }
+
+    .x-sub {
+      font-size: 12.5px;
+      color: #8b98a5;
+    }
+
+    .x-more-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.08);
+      color: #eff3f4;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      transition: all 0.18s ease;
+    }
+    .x-more-btn:hover {
+      background: #1d9bf0;
+      border-color: #1d9bf0;
+      color: #ffffff;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px -6px rgba(29, 155, 240, 0.55);
+    }
+
+    /* 首页 X 信息卡片：纯信息流 3 列轻玻璃卡，无数据统计、无人物列表 */
+    .x-home-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .x-glass-post {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 15px 16px;
+      border-radius: 17px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      text-decoration: none;
+      color: #e7e9ea;
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.2s ease,
+                  background-color 0.2s ease,
+                  box-shadow 0.2s ease;
+    }
+
+    .x-glass-post:hover {
+      transform: translateY(-3px);
+      background: rgba(29, 155, 240, 0.08);
+      border-color: rgba(29, 155, 240, 0.42);
+      box-shadow: 0 12px 28px -10px rgba(29, 155, 240, 0.26);
+    }
+
+    .x-author-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .x-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .x-author-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .x-name-line {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #f7f9f9;
+    }
+
+    .x-name-text {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .x-handle-line {
+      font-size: 11.5px;
+      color: #8b98a5;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .x-cat-pill {
+      flex-shrink: 0;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(29, 155, 240, 0.14);
+      color: #7cc4fa;
+    }
+
+    .x-post-body {
+      font-size: 13px;
+      line-height: 1.6;
+      color: #e7e9ea;
+    }
+
+    .x-tag-hl {
+      color: #1d9bf0;
+      font-weight: 600;
+    }
+
+    /* ================= 四、YouTube 脱水精选视频区（4 列 + 可展开全文脱水区） ================= */
+    .youtube-section {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .yt-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 18px;
+      border-radius: 5px;
+      background: var(--yt-red);
+      color: #ffffff;
+      font-size: 10px;
+      line-height: 1;
+      box-shadow: 0 3px 10px -2px rgba(255, 0, 51, 0.42);
+      flex-shrink: 0;
+    }
+
+    .yt-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 15px;
+      align-items: start;
+    }
+
+    .yt-card {
+      display: flex;
+      flex-direction: column;
+      border-radius: 18px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: var(--card-shadow);
+      overflow: hidden;
+      color: var(--text-primary);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.2s ease,
+                  background-color 0.2s ease,
+                  box-shadow 0.22s ease;
+    }
+
+    .yt-card:hover {
+      transform: translateY(-3px);
+      background: var(--bg-card-hover);
+      border-color: var(--border-hover);
+      box-shadow: var(--card-shadow-hover);
+    }
+
+    .yt-thumb-link {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .yt-thumb {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .yt-thumb-bg {
+      position: absolute;
+      inset: 0;
+      transition: transform 0.35s ease;
+    }
+    .yt-card:hover .yt-thumb-bg,
+    .yt-row-card:hover .yt-thumb-bg {
+      transform: scale(1.05);
+    }
+
+    .yt-thumb-label {
+      position: absolute;
+      top: 9px;
+      left: 9px;
+      z-index: 2;
+      padding: 2.5px 8px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 600;
+      background: rgba(15, 23, 42, 0.50);
+      color: #ffffff;
+      backdrop-filter: blur(8px);
+    }
+
+    .yt-play-btn {
+      position: relative;
+      z-index: 2;
+      width: 46px;
+      height: 32px;
+      border-radius: 9px;
+      background: rgba(15, 23, 42, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(6px);
+      transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .yt-card:hover .yt-play-btn,
+    .yt-row-card:hover .yt-play-btn {
+      background: var(--yt-red);
+      transform: scale(1.08);
+      box-shadow: 0 8px 22px rgba(255, 0, 51, 0.42);
+    }
+
+    .yt-play-triangle {
+      width: 0;
+      height: 0;
+      margin-left: 3px;
+      border-style: solid;
+      border-width: 5.5px 0 5.5px 10px;
+      border-color: transparent transparent transparent #ffffff;
+    }
+
+    .yt-duration {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      z-index: 2;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: rgba(11, 13, 18, 0.84);
+      color: #ffffff;
+      font-size: 10.5px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .yt-info {
+      padding: 11px 13px 9px;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+    }
+
+    .yt-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .yt-meta-col {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .yt-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--text-primary);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-bottom: 3px;
+    }
+
+    .yt-channel {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    /* 可点击展开变长的脱水文本区 */
+    .yt-distill-box {
+      margin: 0 10px 10px;
+      padding: 10px 11px;
+      border-radius: 12px;
+      background: var(--bg-summary);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .distill-badge-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .distill-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--google-blue);
+    }
+
+    .distill-time {
+      font-size: 10.5px;
+      color: var(--text-muted);
+    }
+
+    .distill-lead {
+      font-size: 12px;
+      line-height: 1.52;
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .distill-expandable {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-top: 6px;
+      margin-top: 2px;
+      border-top: 1px dashed var(--border-subtle);
+      animation: pageFadeIn 0.2s ease;
+    }
+
+    .distill-mini-tl {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .distill-mini-tl li {
+      font-size: 11.5px;
+      line-height: 1.52;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .ts-mini {
+      flex-shrink: 0;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--google-blue);
+      font-variant-numeric: tabular-nums;
+      margin-top: 1px;
+    }
+
+    .expand-distill-btn {
+      align-self: flex-start;
+      margin-top: 2px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--pill-bg);
+      color: var(--google-blue);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .expand-distill-btn:hover {
+      border-color: var(--border-hover);
+      background: var(--bg-card-hover);
+    }
+
+    /* ================= 五、油管下方左右格式情报工作台 ================= */
+    .intel-workbench {
+      padding-top: 16px;
+      border-top: 1px solid var(--border-subtle);
+      display: grid;
+      grid-template-columns: minmax(0, 1.42fr) minmax(320px, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .panel-shell {
+      border-radius: 22px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: var(--card-shadow);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      min-width: 0;
+    }
+
+    .intel-tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 11px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .intel-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .intel-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .intel-tab:hover {
+      background: var(--bg-chip);
+      color: var(--text-primary);
+    }
+
+    .intel-tab.active {
+      background: var(--google-blue);
+      color: #ffffff;
+      box-shadow: 0 4px 12px -4px rgba(26, 115, 232, 0.45);
+    }
+    html[data-theme="dark"] .intel-tab.active {
+      color: #0b192e;
+    }
+
+    .tab-dot {
+      width: 6.5px;
+      height: 6.5px;
+      border-radius: 50%;
+    }
+    .intel-tab.active .tab-dot {
+      background: currentColor !important;
+    }
+
+    .intel-feed-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .intel-item {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding: 13px 15px;
+      border-radius: 15px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-summary);
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+      transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.16s ease;
+    }
+
+    .intel-item:hover {
+      border-color: var(--item-accent, var(--border-hover));
+      background: var(--bg-card-hover);
+      transform: translateY(-1px);
+    }
+
+    .intel-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .intel-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pin-badge {
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(234, 67, 53, 0.14);
+      color: var(--google-red);
+    }
+
+    .cat-badge {
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--item-accent, var(--google-blue));
+      background: color-mix(in srgb, var(--item-accent, #4285f4) 13%, transparent);
+    }
+
+    .score-badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--google-green);
+      background: color-mix(in srgb, var(--google-green) 12%, transparent);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .intel-item-title {
+      font-size: 14.5px;
+      font-weight: 600;
+      line-height: 1.44;
+      color: var(--text-primary);
+    }
+
+    .intel-item-desc {
+      font-size: 12.5px;
+      line-height: 1.56;
+      color: var(--text-secondary);
+    }
+
+    .verify-strip {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 10px;
+      border-radius: 9px;
+      background: color-mix(in srgb, #fbbc05 12%, transparent);
+      border: 1px dashed color-mix(in srgb, #fbbc05 45%, transparent);
+      font-size: 12px;
+      color: var(--text-primary);
+    }
+    .verify-label {
+      font-weight: 700;
+      color: #b06000;
+      flex-shrink: 0;
+    }
+    html[data-theme="dark"] .verify-label {
+      color: #fdd663;
+    }
+
+    .intel-item-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .radar-column {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .radar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .radar-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .radar-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      background: var(--bg-chip);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .gh-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .gh-card {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 11px 13px;
+      border-radius: 14px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-summary);
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+      transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.16s ease;
+    }
+
+    .gh-card:hover {
+      border-color: var(--border-hover);
+      background: var(--bg-card-hover);
+      transform: translateX(-2px);
+    }
+
+    .gh-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .gh-repo {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--google-blue);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .gh-stars {
+      flex-shrink: 0;
+      font-size: 11.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .gh-stars .star-delta {
+      color: var(--google-green);
+      margin-left: 3px;
+    }
+
+    .gh-desc {
+      font-size: 12px;
+      line-height: 1.48;
+      color: var(--text-secondary);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .gh-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .lang-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .lang-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+    }
+
+    .kol-filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .kol-chip {
+      padding: 3.5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-summary);
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .kol-chip:hover {
+      border-color: var(--border-hover);
+      color: var(--text-primary);
+    }
+    .kol-chip.active {
+      background: var(--google-blue);
+      border-color: var(--google-blue);
+      color: #ffffff;
+    }
+    html[data-theme="dark"] .kol-chip.active {
+      color: #0b192e;
+    }
+
+    .kol-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .kol-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-summary);
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+      transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.16s ease;
+    }
+
+    .kol-card:hover {
+      border-color: var(--border-hover);
+      background: var(--bg-card-hover);
+      transform: translateX(-2px);
+    }
+
+    .kol-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .kol-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .kol-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 2px;
+    }
+
+    .kol-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .platform-tag {
+      flex-shrink: 0;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1.5px 7px;
+      border-radius: 6px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+    }
+
+    .kol-note {
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--text-secondary);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* ================= 通用二级页面框架（覆盖算力羊毛 / YouTube / 情报流 / GitHub / KOL） ================= */
+    .subpage-shell {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: clamp(20px, 3vh, 34px) clamp(18px, 3vw, 38px) 72px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      animation: pageFadeIn 0.25s ease;
+    }
+
+    @keyframes pageFadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .subpage-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-right: 150px;
+    }
+
+    .back-home-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--pill-bg);
+      color: var(--text-primary);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+      box-shadow: var(--card-shadow);
+      transition: transform 0.16s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .back-home-btn:hover {
+      border-color: var(--border-hover);
+      background: var(--bg-card-hover);
+      transform: translateX(-2px);
+    }
+
+    .subpage-hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .subpage-title-block h1 {
+      font-size: clamp(22px, 2.4vw, 30px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .subpage-title-block p {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-chip {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--pill-bg);
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .filter-chip:hover {
+      border-color: var(--border-hover);
+      color: var(--text-primary);
+    }
+    .filter-chip.active {
+      background: var(--google-blue);
+      border-color: var(--google-blue);
+      color: #ffffff;
+    }
+    html[data-theme="dark"] .filter-chip.active {
+      color: #0b192e;
+    }
+
+    .subpage-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .subpage-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    /* YouTube 二级页双栏行卡片 */
+    .yt-subpage-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .yt-row-card {
+      display: grid;
+      grid-template-columns: minmax(300px, 40%) minmax(0, 1fr);
+      gap: 22px;
+      padding: 18px;
+      border-radius: 22px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: var(--card-shadow);
+      transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.22s ease;
+    }
+
+    .yt-row-card:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-hover);
+      box-shadow: var(--card-shadow-hover);
+    }
+
+    .yt-row-left {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .yt-row-left .yt-thumb {
+      border-radius: 14px;
+    }
+
+    .yt-row-left .yt-info {
+      padding: 0 2px;
+    }
+
+    .yt-row-right {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: var(--bg-summary);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .distill-full-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--border-subtle);
+    }
+
+    .distill-full-lead {
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .distill-timeline {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .distill-timeline li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: var(--text-secondary);
+    }
+
+    .ts-chip {
+      flex-shrink: 0;
+      margin-top: 2px;
+      padding: 1px 7px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--google-blue);
+      background: color-mix(in srgb, var(--google-blue) 12%, transparent);
+    }
+
+    .distill-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .distill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .mini-tag {
+      font-size: 11.5px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+    }
+
+    .copy-note-btn {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--pill-bg);
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.18s ease, color 0.18s ease;
+    }
+    .copy-note-btn:hover {
+      border-color: var(--border-hover);
+      color: var(--google-blue);
+    }
+
+    /* ================= X 平台专属二级页面（现代玻璃流光 + X 黑蓝配色，无推文数字） ================= */
+    .x-subpage-overlay {
+      position: relative;
+      z-index: 15;
+      min-height: 100vh;
+      width: 100%;
+      background: radial-gradient(circle at 18% 8%, rgba(29, 155, 240, 0.18) 0%, transparent 42%),
+                  radial-gradient(circle at 86% 82%, rgba(29, 155, 240, 0.12) 0%, transparent 45%),
+                  #05070a;
+      color: #eff3f4;
+      animation: pageFadeIn 0.25s ease;
+    }
+
+    .x-subpage-overlay::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none;
+    }
+
+    .x-subpage-inner {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: clamp(20px, 3vh, 32px) clamp(18px, 3vw, 36px) 72px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .x-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+      color: #eff3f4;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+      transition: all 0.16s ease;
+    }
+    .x-back-btn:hover {
+      background: rgba(29, 155, 240, 0.18);
+      border-color: rgba(29, 155, 240, 0.5);
+      transform: translateX(-2px);
+    }
+
+    .x-subpage-hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+    }
+
+    .x-subpage-hero h1 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: clamp(22px, 2.5vw, 30px);
+      font-weight: 800;
+      color: #f7f9f9;
+      margin-bottom: 6px;
+    }
+
+    .x-subpage-hero p {
+      font-size: 13.5px;
+      color: #8b98a5;
+    }
+
+    .x-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .x-tab-btn {
+      padding: 7px 15px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      background: rgba(255, 255, 255, 0.04);
+      color: #8b98a5;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .x-tab-btn:hover {
+      color: #eff3f4;
+      border-color: rgba(29, 155, 240, 0.35);
+    }
+    .x-tab-btn.active {
+      background: #1d9bf0;
+      border-color: #1d9bf0;
+      color: #ffffff;
+    }
+
+    .x-subpage-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    .x-feed-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .x-full-post {
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      backdrop-filter: blur(12px);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.16s ease;
+    }
+    .x-full-post:hover {
+      border-color: rgba(29, 155, 240, 0.42);
+      background: rgba(29, 155, 240, 0.07);
+      transform: translateY(-2px);
+    }
+
+    .x-full-text {
+      font-size: 14.5px;
+      line-height: 1.68;
+      color: #f1f5f9;
+    }
+
+    .x-ai-note {
+      padding: 9px 13px;
+      border-radius: 12px;
+      background: rgba(29, 155, 240, 0.10);
+      border-left: 3px solid #1d9bf0;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: #cbd5e1;
+    }
+    .x-ai-note strong {
+      color: #7cc4fa;
+    }
+
+    .x-sidebar-sticky {
+      position: sticky;
+      top: 24px;
+    }
+
+    .x-hot-roster-card {
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      backdrop-filter: blur(14px);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .x-roster-user-full {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .x-roster-user-full:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .x-user-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .x-follow-btn {
+      flex-shrink: 0;
+      padding: 5px 13px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: #eff3f4;
+      color: #0f1419;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .x-follow-btn:hover {
+      background: #ffffff;
+    }
+    .x-follow-btn.following {
+      background: transparent;
+      color: #eff3f4;
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .x-user-bio {
+      font-size: 12px;
+      line-height: 1.52;
+      color: #94a3b8;
+      padding-left: 42px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      z-index: 60;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--text-primary);
+      color: var(--bg-page);
+      font-size: 13px;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      max-width: 90vw;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ================= 响应式适配 ================= */
+    @media (max-width: 1180px) {
+      .yt-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .subpage-grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 1040px) {
+      .promo-grid,
+      .x-home-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .intel-workbench,
+      .x-subpage-grid,
+      .subpage-grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .x-sidebar-sticky {
+        position: static;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .top-hero-row {
+        grid-template-columns: 1fr;
+        gap: 26px;
+      }
+      .center-ambient-halo {
+        left: 50%;
+        top: 20%;
+      }
+      .yt-row-card {
+        grid-template-columns: 1fr;
+      }
+      .news-card:hover {
+        transform: translateY(-2px);
+      }
+    }
+
+    @media (max-width: 680px) {
+      .page-shell, .subpage-shell, .x-subpage-inner {
+        padding-top: 58px;
+      }
+      .subpage-topbar {
+        padding-right: 0;
+      }
+      .promo-grid,
+      .x-home-grid,
+      .yt-grid,
+      .subpage-grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Google 风格背景层 -->
+  <div class="bg-canvas" aria-hidden="true">
+    <div class="aurora-blob blob-red"></div>
+    <div class="aurora-blob blob-blue"></div>
+    <div class="aurora-blob blob-yellow"></div>
+    <div class="aurora-blob blob-green"></div>
+    <div id="centerHalo" class="center-ambient-halo"></div>
+    <div class="bg-dots"></div>
+  </div>
+
+  <!-- 右上角极简主题切换 -->
+  <div id="floatingThemeWrap" class="floating-controls">
+    <button id="themeToggle" class="theme-switch" type="button" aria-label="切换浅色或深色主题">
+      <span id="themeIcon">☀️</span>
+      <span id="themeText">明亮 Google 风</span>
+    </button>
+  </div>
+
+  <!-- ==================== 首页视图 ==================== -->
+  <main id="homeView" class="page-shell">
+    <!-- 1. 首屏上半部：左大 Logo + 文字 | 右 5 条最有用情报 -->
+    <section class="top-hero-row" aria-label="主视觉标志与今日最有用情报">
+      <div class="brand-column">
+        <div class="eyebrow-pill">
+          <span id="eyebrowDot" class="eyebrow-dot"></span>
+          <span id="eyebrowText">实时感应 · Google 蓝</span>
+        </div>
+
+        <div id="heroLogo" class="hero-logo-wrap" title="移动鼠标看它追踪你的视线，点击圆头会有互动反应">
+          <div class="logo-floor-shadow"></div>
+          <svg id="gorkbotSvg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;overflow:visible;">
+            <defs>
+              <clipPath id="orb-clip">
+                <circle cx="100" cy="100" r="57" />
+              </clipPath>
+
+              <radialGradient id="orb-sphere-3d" cx="31%" cy="23%" r="76%" fx="27%" fy="19%">
+                <stop offset="0%" stop-color="#FFFFFF" />
+                <stop offset="44%" stop-color="#FBFCFF" />
+                <stop offset="72%" stop-color="#EBF1FA" />
+                <stop id="dynShadowCore" offset="90%" stop-color="#CCD9EC" />
+                <stop id="dynSphereEdge" offset="100%" stop-color="#DFEAFB" />
+              </radialGradient>
+
+              <radialGradient id="orb-volume-shade" cx="68%" cy="77%" r="64%">
+                <stop offset="0%" stop-color="#0F172A" stop-opacity="0.14" />
+                <stop offset="52%" stop-color="#1E293B" stop-opacity="0.05" />
+                <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+              </radialGradient>
+
+              <radialGradient id="dynWashGrad" cx="76%" cy="28%" r="62%">
+                <stop id="dynWashC1" offset="0%" stop-color="#4285F4" stop-opacity="0.34" />
+                <stop id="dynWashC2" offset="52%" stop-color="#4285F4" stop-opacity="0.10" />
+                <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+              </radialGradient>
+
+              <radialGradient id="dynOppGrad" cx="24%" cy="76%" r="54%">
+                <stop id="dynOppC1" offset="0%" stop-color="#FBBC05" stop-opacity="0.18" />
+                <stop offset="65%" stop-color="#FFFFFF" stop-opacity="0" />
+              </radialGradient>
+
+              <radialGradient id="orb-top-sheen" cx="30%" cy="22%" r="32%">
+                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.86" />
+                <stop offset="65%" stop-color="#FFFFFF" stop-opacity="0.22" />
+                <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+              </radialGradient>
+
+              <radialGradient id="orb-rim-bounce" cx="76%" cy="80%" r="48%">
+                <stop offset="66%" stop-color="#FFFFFF" stop-opacity="0" />
+                <stop id="dynBounceCol" offset="93%" stop-color="#4285F4" stop-opacity="0.36" />
+                <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.72" />
+              </radialGradient>
+
+              <linearGradient id="orb-rim" x1="16%" y1="8%" x2="86%" y2="92%">
+                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98" />
+                <stop offset="46%" stop-color="#FFFFFF" stop-opacity="0.35" />
+                <stop offset="78%" stop-color="#94A3B8" stop-opacity="0.20" />
+                <stop id="dynRimAccent" offset="100%" stop-color="#4285F4" stop-opacity="0.62" />
+              </linearGradient>
+
+              <linearGradient id="eye-3d" x1="20%" y1="10%" x2="85%" y2="95%">
+                <stop offset="0%" stop-color="#2B3445" />
+                <stop offset="45%" stop-color="#171E29" />
+                <stop offset="100%" stop-color="#0A0E16" />
+              </linearGradient>
+
+              <filter id="ring-glow" x="-45%" y="-45%" width="190%" height="190%">
+                <feGaussianBlur stdDeviation="8" />
+              </filter>
+              <filter id="orb-shadow" x="-28%" y="-28%" width="156%" height="156%">
+                <feDropShadow dx="0" dy="10" stdDeviation="9.5" flood-color="#0F172A" flood-opacity="0.20" />
+              </filter>
+            </defs>
+
+            <g id="layerRing">
+              <circle id="dynRingSpot" cx="155" cy="54" r="20" fill="#4285F4" opacity="0.56" filter="url(#ring-glow)" />
+              <g id="ringSpin">
+                <path class="pill-arc" data-idx="0" d="M 155.0 50.5 A 74 74 0 0 1 149.5 155.0" fill="none" stroke="#4285F4" stroke-width="11" stroke-linecap="round" />
+                <path class="pill-arc" data-idx="1" d="M 127.7 168.6 A 74 74 0 0 1 38.7 141.4" fill="none" stroke="#34A853" stroke-width="11" stroke-linecap="round" />
+                <path class="pill-arc" data-idx="2" d="M 28.2 117.9 A 74 74 0 0 1 37.2 60.8" fill="none" stroke="#FBBC05" stroke-width="11" stroke-linecap="round" />
+                <path class="pill-arc" data-idx="3" d="M 54.4 41.7 A 74 74 0 0 1 134.7 34.7" fill="none" stroke="#EA4335" stroke-width="11" stroke-linecap="round" />
+              </g>
+            </g>
+
+            <g id="layerHead">
+              <circle cx="100" cy="100" r="57" fill="url(#orb-sphere-3d)" filter="url(#orb-shadow)" />
+
+              <g clip-path="url(#orb-clip)">
+                <circle cx="100" cy="100" r="57" fill="url(#dynWashGrad)" />
+                <circle cx="100" cy="100" r="57" fill="url(#dynOppGrad)" />
+                <circle cx="100" cy="100" r="57" fill="url(#orb-volume-shade)" />
+                <circle cx="100" cy="100" r="57" fill="url(#orb-rim-bounce)" />
+                <circle class="layer-sheen" cx="100" cy="100" r="57" fill="url(#orb-top-sheen)" />
+              </g>
+
+              <circle cx="100" cy="100" r="56.5" fill="none" stroke="url(#orb-rim)" stroke-width="2.2" />
+
+              <path class="layer-shine" d="M 56.5 76 A 49 49 0 0 1 77.5 55.5" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" opacity="0.92" />
+              <circle class="layer-shine" cx="53.5" cy="83.5" r="1.8" fill="#FFFFFF" opacity="0.86" />
+
+              <g id="layerEyes">
+                <g id="eyeLeftWrap">
+                  <rect class="normal-eye" x="-7.2" y="-14.6" width="14.4" height="29.2" rx="7.2" fill="url(#eye-3d)" />
+                  <circle class="normal-eye dyn-eye-spark" cx="-2.3" cy="-6.4" r="2.2" fill="#FFFFFF" opacity="0.92" />
+                  <circle class="normal-eye" cx="1.7" cy="5.2" r="0.95" fill="#FFFFFF" opacity="0.30" />
+                  <path class="happy-eye" d="M -8.2 2 Q 0 -10 8.2 2" fill="none" stroke="#18202C" stroke-width="4.4" stroke-linecap="round" style="display:none;" />
+                </g>
+                <g id="eyeRightWrap">
+                  <rect class="normal-eye" x="-6.4" y="-13.6" width="12.8" height="27.2" rx="6.4" fill="url(#eye-3d)" />
+                  <circle class="normal-eye dyn-eye-spark" cx="-1.9" cy="-5.8" r="1.8" fill="#FFFFFF" opacity="0.92" />
+                  <circle class="normal-eye" cx="1.4" cy="4.8" r="0.85" fill="#FFFFFF" opacity="0.28" />
+                  <path class="happy-eye" d="M -7.3 2 Q 0 -9.2 7.3 2" fill="none" stroke="#18202C" stroke-width="4.1" stroke-linecap="round" style="display:none;" />
+                </g>
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <div class="hero-copy">
+          <h1 class="hero-title">
+            <span class="hero-title-accent">GoogleHydrogen</span>精选
+          </h1>
+          <p class="hero-subtitle">
+            高速 AI 过滤冗余噪音，每日为您提炼最值得阅读与观看的前沿干货。
+          </p>
+        </div>
+      </div>
+
+      <div class="news-column">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="google-mini-dots" aria-hidden="true">
+              <span style="background:#4285F4"></span>
+              <span style="background:#EA4335"></span>
+              <span style="background:#FBBC05"></span>
+              <span style="background:#34A853"></span>
+            </span>
+            <h2 class="section-heading">Hydrogen认为今日最有用</h2>
+          </div>
+          <span class="section-sub">TOP 5 · 每日更新</span>
+        </div>
+
+        <nav id="topNewsList" class="news-list" aria-label="Hydrogen 认为今日最有用的 5 条情报">
+          <div class="news-card" style="--accent-color:#4285F4;cursor:default;">
+            <span class="news-rank">··</span>
+            <div class="news-body">
+              <div class="news-title">正在加载今日精选情报…</div>
+              <div class="news-meta"><span>实时同步中</span></div>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </section>
+
+    <!-- 2. 算力羊毛（极简字段 + 营销感 + 「更多」进入二级页） -->
+    <section class="promo-section" aria-label="算力羊毛：免费额度与限时促销">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <span class="promo-badge-hot">🔥 算力羊毛</span>
+          <h2 class="section-heading">经核实有效的免费额度、Grants、API 与 VPS 限时促销</h2>
+        </div>
+        <button id="openPromoSubpageBtn" class="more-btn" type="button">
+          <span>更多福利</span>
+          <span>→</span>
+        </button>
+      </div>
+
+      <div id="homePromoGrid" class="promo-grid"></div>
+    </section>
+
+    <!-- 3. X 平台精选信息栏（与首页风格统一的现代玻璃质感 + X 黑蓝配色；仅展示纯文本信息，首页无人物列表） -->
+    <section class="x-modern-section" aria-label="X 平台实时信息">
+      <div class="x-modern-header">
+        <div class="x-brand-wrap">
+          <span class="x-logo-pill" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="#F7F9F9"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </span>
+          <h2 class="x-heading">X 平台精选信息</h2>
+          <span class="x-sub">高信噪比一手推文文本 · 去除噪音直达结论</span>
+        </div>
+        <button id="openXSubpageBtn" class="x-more-btn" type="button">
+          <span>更多 & 热门名单</span>
+          <span>→</span>
+        </button>
+      </div>
+
+      <div id="homeXGrid" class="x-home-grid"></div>
+    </section>
+
+    <!-- 4. YouTube 脱水精选视频区（4 张视频卡 + 点击展开变长显示全部脱水文本） -->
+    <section class="youtube-section" aria-label="YouTube 脱水精选视频">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <span class="yt-badge" aria-hidden="true">▶</span>
+          <h2 class="section-heading">YouTube 脱水 · 精选视频</h2>
+          <span class="section-sub">财经大 V 与 AI 极客长视频摘要，支持原地展开全文</span>
+        </div>
+        <button id="openMoreVideosBtn" class="more-btn" type="button">
+          <span>更多</span>
+          <span>→</span>
+        </button>
+      </div>
+
+      <div id="homeYtGrid" class="yt-grid"></div>
+    </section>
+
+    <!-- 5. 油管下方左右格式情报工作台（所有板块均支持点击进入二级页面） -->
+    <section class="intel-workbench" aria-label="核心情报栏目与专题雷达工作台">
+      <div class="panel-shell">
+        <div class="intel-tabs-bar">
+          <div id="intelTabs" class="intel-tabs" role="tablist" aria-label="核心内容栏目切换"></div>
+          <button id="openIntelSubpageBtn" class="more-btn" type="button">
+            <span>更多</span>
+            <span>→</span>
+          </button>
+        </div>
+
+        <div id="intelFeedList" class="intel-feed-list"></div>
+      </div>
+
+      <div class="radar-column">
+        <div class="panel-shell">
+          <div class="radar-header">
+            <div class="radar-title">
+              <span class="radar-icon" aria-hidden="true">⚡</span>
+              <span>GitHub 黑马</span>
+            </div>
+            <button id="openGhSubpageBtn" class="more-btn" type="button">
+              <span>更多</span>
+              <span>→</span>
+            </button>
+          </div>
+          <div id="ghList" class="gh-list"></div>
+        </div>
+
+        <div class="panel-shell">
+          <div class="radar-header">
+            <div class="radar-title">
+              <span class="radar-icon" aria-hidden="true">📡</span>
+              <span>宝藏 KOL 雷达</span>
+            </div>
+            <button id="openKolSubpageBtn" class="more-btn" type="button">
+              <span>更多</span>
+              <span>→</span>
+            </button>
+          </div>
+          <div id="kolFilterRow" class="kol-filter-row" role="tablist" aria-label="KOL 分类筛选"></div>
+          <div id="kolList" class="kol-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 二级页面 1：算力羊毛全量文章/转载页 ==================== -->
+  <section id="promoSubpage" class="subpage-shell hidden" aria-label="算力羊毛全部福利与转载">
+    <div class="subpage-topbar">
+      <button class="back-home-btn js-back-home" type="button">← 返回 GoogleHydrogen精选 首页</button>
+    </div>
+    <div class="subpage-hero">
+      <div class="subpage-title-block">
+        <h1><span class="promo-badge-hot" style="font-size:14px;">🔥</span> <span>算力羊毛 · 全部实测福利与转载</span></h1>
+        <p>汇总近期核实有效的 Free Credits、开发者 Grants、API 免费额度与高性价比 VPS 促销攻略。</p>
+      </div>
+      <div id="promoFilterBar" class="filter-bar"></div>
+    </div>
+    <div id="subpagePromoGrid" class="subpage-grid-3"></div>
+  </section>
+
+  <!-- ==================== 二级页面 2：X 平台独立内容卡片与热门名单页 ==================== -->
+  <section id="xSubpage" class="x-subpage-overlay hidden" aria-label="X 平台独立内容卡片与热门用户名单">
+    <div class="x-subpage-inner">
+      <div>
+        <button class="x-back-btn js-back-home" type="button">← 返回 GoogleHydrogen精选 首页</button>
+      </div>
+
+      <div class="x-subpage-hero">
+        <div>
+          <h1>
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="#F7F9F9"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            <span>X 平台情报流 & 热门名单</span>
+          </h1>
+          <p>纯净一手推文文本 + AI 信号批注，右侧同步维护高信噪比热门 X 用户名单。</p>
+        </div>
+        <div id="xSubpageTabs" class="x-tabs" role="tablist"></div>
+      </div>
+
+      <div class="x-subpage-grid">
+        <div id="xSubpageFeed" class="x-feed-col"></div>
+        <aside class="x-sidebar-sticky">
+          <div class="x-hot-roster-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;font-size:15px;font-weight:700;color:#f7f9f9;">
+              <span>热门 X 用户名单</span>
+              <span style="font-size:12px;color:#1d9bf0;font-weight:600;">每周严选</span>
+            </div>
+            <div id="xSubpageRoster" style="display:flex;flex-direction:column;gap:12px;"></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 二级页面 3：YouTube 脱水全文库 ==================== -->
+  <section id="videosSubpage" class="subpage-shell hidden" aria-label="全部 YouTube 精选视频与脱水文字版">
+    <div class="subpage-topbar">
+      <button class="back-home-btn js-back-home" type="button">← 返回 GoogleHydrogen精选 首页</button>
+    </div>
+    <div class="subpage-hero">
+      <div class="subpage-title-block">
+        <h1><span class="yt-badge" aria-hidden="true">▶</span> <span>YouTube 脱水 · 精选视频全文库</span></h1>
+        <p>油管财经大 V 与 AI 极客长视频逐帧脱水提炼，左侧直达原片，右侧 1 分钟读完核心干货。</p>
+      </div>
+      <div id="filterBar" class="filter-bar"></div>
+    </div>
+    <div id="subpageYtList" class="yt-subpage-list"></div>
+  </section>
+
+  <!-- ==================== 二级页面 4：核心情报全站档案 ==================== -->
+  <section id="intelSubpage" class="subpage-shell hidden" aria-label="核心情报全站档案">
+    <div class="subpage-topbar">
+      <button class="back-home-btn js-back-home" type="button">← 返回 GoogleHydrogen精选 首页</button>
+    </div>
+    <div class="subpage-hero">
+      <div class="subpage-title-block">
+        <h1><span>🧭</span> <span>核心战况情报库</span></h1>
+        <p>覆盖全部战况、宏观与交易、AI 与开源及有效期 2W~3M 的中长线框架剧本。</p>
+      </div>
+      <div id="subpageIntelTabs" class="filter-bar"></div>
+    </div>
+    <div id="subpageIntelList" class="subpage-grid-2"></div>
+  </section>
+
+  <!-- ==================== 二级页面 5：GitHub 黑马榜 ==================== -->
+  <section id="ghSubpage" class="subpage-shell hidden" aria-label="GitHub 黑马开源仓库榜">
+    <div class="subpage-topbar">
+      <button class="back-home-btn js-back-home" type="button">← 返回 GoogleHydrogen精选 首页</button>
+    </div>
+    <div class="subpage-hero">
+      <div class="subpage-title-block">
+        <h1><span>⚡</span> <span>GitHub 黑马 · 开源飙升榜</span></h1>
+        <p>持续追踪近期 Star 飙升的新开源 AI / Agent / MCP 仓库，标注语言与开源协议。</p>
+      </div>
+      <div id="ghFilterBar" class="filter-bar"></div>
+    </div>
+    <div id="subpageGhGrid" class="subpage-grid-2"></div>
+  </section>
+
+  <!-- ==================== 二级页面 6：宝藏 KOL 雷达名录 ==================== -->
+  <section id="kolSubpage" class="subpage-shell hidden" aria-label="宝藏 KOL 雷达名录">
+    <div class="subpage-topbar">
+      <button class="back-home-btn js-back-home" type="button">← 返回 GoogleHydrogen精选 首页</button>
+    </div>
+    <div class="subpage-hero">
+      <div class="subpage-title-block">
+        <h1><span>📡</span> <span>宝藏 KOL 雷达 · 跨平台高信噪比名录</span></h1>
+        <p>GrokBot + Gemini 每周挖掘的 X / YouTube / GitHub / Substack 优质信源清单。</p>
+      </div>
+      <div id="subpageKolFilterBar" class="filter-bar"></div>
+    </div>
+    <div id="subpageKolGrid" class="subpage-grid-3"></div>
+  </section>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const X_VERIFIED_SVG = `<svg viewBox="0 0 22 22" width="14" height="14" style="flex-shrink:0;" aria-label="认证"><path fill="#1D9BF0" d="M20.396 11c-.018-.646-.215-1.275-.57-1.816-.354-.54-.852-.972-1.438-1.246.223-.607.27-1.264.14-1.897-.131-.634-.437-1.218-.882-1.687-.47-.445-1.053-.75-1.687-.882-.633-.13-1.29-.083-1.897.14-.273-.587-.704-1.086-1.245-1.44S11.647 1.62 11 1.604c-.646.017-1.273.213-1.813.568s-.969.854-1.24 1.44c-.608-.223-1.267-.272-1.902-.14-.635.13-1.22.436-1.69.882-.445.47-.749 1.055-.878 1.688-.13.633-.08 1.29.144 1.896-.587.274-1.087.705-1.443 1.245-.356.54-.555 1.17-.574 1.817.02.647.218 1.276.574 1.817.356.54.856.972 1.443 1.245-.224.606-.274 1.263-.144 1.896.13.634.433 1.218.877 1.688.47.443 1.054.747 1.687.878.633.132 1.29.084 1.897-.136.274.586.705 1.084 1.246 1.439.54.354 1.17.551 1.816.569.647-.016 1.276-.213 1.817-.567s.972-.854 1.245-1.44c.604.239 1.266.296 1.903.164.636-.132 1.22-.447 1.68-.907.46-.46.776-1.044.908-1.681s.075-1.299-.165-1.903c.586-.274 1.084-.705 1.439-1.246.354-.54.551-1.17.569-1.816zM9.662 14.85l-3.429-3.428 1.293-1.302 2.072 2.072 4.4-4.794 1.347 1.246z"/></svg>`;
+
+    /* ================= 工具函数：安全转义 & 真实外链属性 ================= */
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatXText(raw) {
+      const safe = escapeHtml(raw || '');
+      return safe.replace(/(\$[A-Z]{2,6}\b|#[A-Za-z0-9_]+)/g, '<span class="x-tag-hl">$1</span>');
+    }
+
+    function realHref(url, fallback = '#') {
+      const u = String(url || '').trim();
+      return /^https?:\/\//i.test(u) ? u : fallback;
+    }
+
+    function linkTargetAttrs(url) {
+      return /^https?:\/\//i.test(String(url || '').trim()) ? 'target="_blank" rel="noopener noreferrer"' : '';
+    }
+
+    function emptyBoxHtml(text) {
+      return `<div style="padding:20px 16px;border-radius:14px;border:1px dashed var(--card-border);color:var(--text-muted);font-size:13px;text-align:center;grid-column:1/-1;">${escapeHtml(text)}</div>`;
+    }
+
+    /* ================= 后端真实数据容器（由 GET /api/home 动态填充） ================= */
+    let TOP_NEWS = [];
+    const PROMO_CATEGORIES = ['全部', 'Free Credits', 'Grants', 'API 福利', 'VPS 促销'];
+    let PROMO_ITEMS = [];
+    const X_CATEGORIES = ['全部信息', '宏观美股', 'AI 极客', '加密链上'];
+    let X_POSTS = [];
+    let X_USERS = [];
+    let YT_CATEGORIES = ['全部', '前沿 AI', '宏观财经'];
+    let YOUTUBE_VIDEOS = [];
+    const INTEL_TABS = [
+      { id: 'all',    label: '全部战况',          dot: '#4285F4' },
+      { id: 'macro',  label: '宏观与交易',        dot: '#EA4335' },
+      { id: 'ai',     label: 'AI 与开源',         dot: '#34A853' },
+      { id: 'long',   label: '中长线框架 (2W~3M)', dot: '#FBBC05' }
+    ];
+    let INTEL_ITEMS = [];
+    let GH_LANGS = ['全部', 'TypeScript', 'Rust', 'Python', 'Go'];
+    let GITHUB_REPOS = [];
+    const KOL_CATEGORIES = ['全部', '宏观美股', '加密链上', 'AI 极客', '情绪标杆'];
+    let KOL_LIST = [];
+
+    /* ================= 渲染：首屏右侧 TOP 5 ================= */
+    function renderTopNews() {
+      const el = document.getElementById('topNewsList');
+      if (!el) return;
+      if (!TOP_NEWS.length) {
+        el.innerHTML = emptyBoxHtml('暂无今日精选，请稍后刷新或等待新一轮采集');
+        return;
+      }
+      el.innerHTML = TOP_NEWS.slice(0, 5)
+        .map((n) => {
+          const href = realHref(n.url, '#');
+          return `
+            <a class="news-card" href="${escapeHtml(href)}" ${linkTargetAttrs(n.url)} style="--accent-color:${escapeHtml(n.accent || '#4285F4')}" data-type="${escapeHtml(n.tag)}" data-title="${escapeHtml(n.title)}">
+              <span class="news-rank">${escapeHtml(n.rank)}</span>
+              <div class="news-body">
+                <div class="news-title">${escapeHtml(n.title)}</div>
+                <div class="news-meta">
+                  <span class="news-tag">${escapeHtml(n.tag)}</span>
+                  <span>·</span>
+                  <span>${escapeHtml(n.score)}</span>
+                  <span>·</span>
+                  <span>${escapeHtml(n.time)}</span>
+                </div>
+              </div>
+              <span class="news-arrow">→</span>
+            </a>
+          `;
+        })
+        .join('');
+      bindItemClickHandlers(el);
+    }
+
+    /* ================= 渲染：算力羊毛（首页 + 二级页） ================= */
+    let activePromoCat = '全部';
+    function buildPromoCardHtml(p) {
+      const href = realHref(p.url, '#');
+      return `
+        <a class="promo-card js-open-item" href="${escapeHtml(href)}" ${linkTargetAttrs(p.url)} style="--promo-accent:${escapeHtml(p.accent || '#EA4335')}" data-type="算力羊毛" data-title="${escapeHtml(p.title)}">
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <div class="promo-top-row">
+              <span class="promo-tag">${escapeHtml(p.tag)}</span>
+              <span class="promo-time">${escapeHtml(p.time)}</span>
+            </div>
+            <div class="promo-title">${escapeHtml(p.title)}</div>
+            <p class="promo-summary">${escapeHtml(p.summary)}</p>
+          </div>
+          <div class="promo-footer">
+            <span style="font-size:11.5px;color:var(--google-green);font-weight:600;">✓ 实测有效</span>
+            <span class="promo-cta-link">查看详情 →</span>
+          </div>
+        </a>
+      `;
+    }
+
+    function renderHomePromo() {
+      const el = document.getElementById('homePromoGrid');
+      el.innerHTML = PROMO_ITEMS.length ? PROMO_ITEMS.slice(0, 3).map(buildPromoCardHtml).join('') : emptyBoxHtml('近期暂无新核实的官方算力羊毛（已自动过滤非官方中转推广）');
+      bindItemClickHandlers(el);
+    }
+
+    function renderPromoSubpage() {
+      const bar = document.getElementById('promoFilterBar');
+      const grid = document.getElementById('subpagePromoGrid');
+
+      bar.innerHTML = PROMO_CATEGORIES.map(
+        (c) => `<button type="button" class="filter-chip ${c === activePromoCat ? 'active' : ''}" data-pcat="${c}">${c}</button>`
+      ).join('');
+      bar.querySelectorAll('.filter-chip').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activePromoCat = btn.dataset.pcat;
+          renderPromoSubpage();
+        });
+      });
+
+      const list = activePromoCat === '全部' ? PROMO_ITEMS : PROMO_ITEMS.filter((x) => x.tag === activePromoCat);
+      grid.innerHTML = list.length ? list.map(buildPromoCardHtml).join('') : emptyBoxHtml('该分类下暂无核实有效的官方羊毛');
+      bindItemClickHandlers(grid);
+    }
+
+    /* ================= 渲染：X 平台（首页纯信息文本 + 二级页独立内容与热门名单） ================= */
+    const followedSet = new Set();
+    let activeXCat = '全部信息';
+
+    function renderHomeXGrid() {
+      const el = document.getElementById('homeXGrid');
+      if (!X_POSTS.length) {
+        el.innerHTML = emptyBoxHtml('暂无 X 平台精选原推');
+        return;
+      }
+      el.innerHTML = X_POSTS.slice(0, 3)
+        .map(
+          (p) => `
+          <a class="x-glass-post js-open-item" href="${escapeHtml(realHref(p.url, 'https://x.com'))}" ${linkTargetAttrs(realHref(p.url, 'https://x.com'))} data-type="X 精选信息" data-title="${escapeHtml(p.author)}（${escapeHtml(p.handle)}）">
+            <div class="x-author-row">
+              <div class="x-avatar" style="background:${escapeHtml(p.color)};">${escapeHtml(p.avatar)}</div>
+              <div class="x-author-meta">
+                <div class="x-name-line"><span class="x-name-text">${escapeHtml(p.author)}</span>${X_VERIFIED_SVG}</div>
+                <div class="x-handle-line">${escapeHtml(p.handle)} · ${escapeHtml(p.time)}</div>
+              </div>
+              <span class="x-cat-pill">${escapeHtml(p.cat)}</span>
+            </div>
+            <p class="x-post-body">${formatXText(p.text)}</p>
+          </a>
+        `
+        )
+        .join('');
+      bindItemClickHandlers(el);
+    }
+
+    function renderXSubpage() {
+      const tabsEl = document.getElementById('xSubpageTabs');
+      const feedEl = document.getElementById('xSubpageFeed');
+      const rosterEl = document.getElementById('xSubpageRoster');
+
+      tabsEl.innerHTML = X_CATEGORIES.map(
+        (cat) => `<button type="button" class="x-tab-btn ${cat === activeXCat ? 'active' : ''}" data-xcat="${cat}">${cat}</button>`
+      ).join('');
+      tabsEl.querySelectorAll('.x-tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeXCat = btn.dataset.xcat;
+          renderXSubpage();
+        });
+      });
+
+      const list = activeXCat === '全部信息' ? X_POSTS : X_POSTS.filter((p) => p.cat === activeXCat);
+      feedEl.innerHTML = list.length
+        ? list
+            .map(
+              (p) => `
+              <a class="x-full-post js-open-item" href="${escapeHtml(realHref(p.url, 'https://x.com'))}" ${linkTargetAttrs(realHref(p.url, 'https://x.com'))} data-type="X 精选原帖" data-title="${escapeHtml(p.author)}（${escapeHtml(p.handle)}）">
+                <div class="x-author-row">
+                  <div class="x-avatar" style="background:${escapeHtml(p.color)};width:36px;height:36px;">${escapeHtml(p.avatar)}</div>
+                  <div class="x-author-meta">
+                    <div class="x-name-line" style="font-size:14.5px;"><span class="x-name-text">${escapeHtml(p.author)}</span>${X_VERIFIED_SVG}</div>
+                    <div class="x-handle-line">${escapeHtml(p.handle)} · ${escapeHtml(p.time)}</div>
+                  </div>
+                  <span class="x-cat-pill">${escapeHtml(p.cat)}</span>
+                </div>
+                <p class="x-full-text">${formatXText(p.text)}</p>
+                ${p.aiNote ? `<div class="x-ai-note"><strong>✦ 补充背景：</strong>${escapeHtml(p.aiNote)}</div>` : ''}
+              </a>
+            `
+            )
+            .join('')
+        : emptyBoxHtml('该分类下暂无 X 精选原推');
+
+      rosterEl.innerHTML = X_USERS.map((u) => {
+        const isFollowing = followedSet.has(u.id);
+        const uHref = realHref(u.url, `https://x.com/${(u.handle || '').replace(/^@/, '')}`);
+        return `
+          <div class="x-roster-user-full">
+            <div class="x-user-row">
+              <div class="x-avatar" style="background:${escapeHtml(u.color)};">${escapeHtml(u.avatar)}</div>
+              <a class="x-author-meta" href="${escapeHtml(uHref)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit;">
+                <div class="x-name-line"><span class="x-name-text">${escapeHtml(u.name)}</span>${X_VERIFIED_SVG}</div>
+                <div class="x-handle-line">${escapeHtml(u.handle)} · ${escapeHtml(u.tag)}</div>
+              </a>
+              <button type="button" class="x-follow-btn ${isFollowing ? 'following' : ''}" data-uid="${escapeHtml(u.id)}">
+                ${isFollowing ? '已关注' : '关注'}
+              </button>
+            </div>
+            <p class="x-user-bio">${escapeHtml(u.bio)}</p>
+          </div>
+        `;
+      }).join('');
+
+      bindItemClickHandlers(feedEl);
+      rosterEl.querySelectorAll('.x-follow-btn').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const uid = btn.dataset.uid;
+          const user = X_USERS.find((u) => u.id === uid);
+          if (followedSet.has(uid)) {
+            followedSet.delete(uid);
+            showToast(`已取消关注 ${user ? user.name : ''}`);
+          } else {
+            followedSet.add(uid);
+            showToast(`已加入 X 追踪名单：${user ? user.name : ''} ✓`);
+          }
+          renderXSubpage();
+        });
+      });
+    }
+
+    /* ================= 渲染：YouTube 4 张视频卡（支持点击展开全部脱水） + 二级页 ================= */
+    const expandedYtIds = new Set();
+    let currentYtCategory = '全部';
+
+    function buildThumbHtml(v) {
+      const thumbImg = v.thumbnailUrl
+        ? `<img src="${escapeHtml(v.thumbnailUrl)}" alt="${escapeHtml(v.title)}" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;" onerror="this.remove()">`
+        : '';
+      return `
+        <div class="yt-thumb">
+          <div class="yt-thumb-bg" style="background:${v.gradient || 'linear-gradient(135deg,#1a3a8a,#4285f4)'};">
+            <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;opacity:0.30;">
+              ${v.decorSvg || ''}
+            </svg>
+          </div>
+          ${thumbImg}
+          <span class="yt-thumb-label" style="z-index:2;">${escapeHtml(v.badge)}</span>
+          <div class="yt-play-btn" style="z-index:2;"><span class="yt-play-triangle"></span></div>
+          <span class="yt-duration" style="z-index:2;">${escapeHtml(v.duration)}</span>
+        </div>
+      `;
+    }
+
+    function renderHomeVideos() {
+      const grid = document.getElementById('homeYtGrid');
+      if (!YOUTUBE_VIDEOS.length) {
+        grid.innerHTML = emptyBoxHtml('暂无 YouTube 精选视频，等待下轮 RSS 同步');
+        return;
+      }
+      grid.innerHTML = YOUTUBE_VIDEOS.slice(0, 4)
+        .map((v) => `
+            <article class="yt-card">
+              <a class="yt-thumb-link js-open-item" href="${escapeHtml(realHref(v.url, '#'))}" ${linkTargetAttrs(v.url)} data-type="YouTube 视频" data-title="${escapeHtml(v.title)}">
+                ${buildThumbHtml(v)}
+                <div class="yt-info">
+                  <div class="yt-avatar" style="background:${escapeHtml(v.avatarColor)};">${escapeHtml(v.avatarText)}</div>
+                  <div class="yt-meta-col">
+                    <div class="yt-title">${escapeHtml(v.title)}</div>
+                    <div class="yt-channel">
+                      <span>${escapeHtml(v.channel)}</span>
+                      <span>·</span>
+                      <span>${escapeHtml(v.published)}</span>
+                    </div>
+                  </div>
+                </div>
+              </a>
+            </article>
+          `)
+        .join('');
+
+      bindItemClickHandlers(grid);
+    }
+
+    function renderVideosSubpage() {
+      const bar = document.getElementById('filterBar');
+      const listEl = document.getElementById('subpageYtList');
+
+      bar.innerHTML = YT_CATEGORIES.map(
+        (cat) => `<button type="button" class="filter-chip ${cat === currentYtCategory ? 'active' : ''}" data-cat="${cat}">${cat}</button>`
+      ).join('');
+      bar.querySelectorAll('.filter-chip').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentYtCategory = btn.dataset.cat;
+          renderVideosSubpage();
+        });
+      });
+
+      const list = currentYtCategory === '全部' ? YOUTUBE_VIDEOS : YOUTUBE_VIDEOS.filter((v) => v.category === currentYtCategory);
+      listEl.innerHTML = list.length
+        ? list
+            .map(
+              (v) => `
+              <article class="yt-row-card">
+                <div class="yt-row-left">
+                  <a class="yt-thumb-link js-open-item" href="${escapeHtml(realHref(v.url, '#'))}" ${linkTargetAttrs(v.url)} data-type="YouTube 视频" data-title="${escapeHtml(v.title)}">
+                    ${buildThumbHtml(v)}
+                    <div class="yt-info" style="margin-top:10px;">
+                      <div class="yt-avatar" style="background:${escapeHtml(v.avatarColor)};">${escapeHtml(v.avatarText)}</div>
+                      <div class="yt-meta-col">
+                        <div class="yt-title">${escapeHtml(v.title)}</div>
+                        <div class="yt-channel">
+                          <span>${escapeHtml(v.channel)}</span>
+                          <span>·</span>
+                          <span>${escapeHtml(v.views)}</span>
+                          <span>·</span>
+                          <span>${escapeHtml(v.published)}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+
+                <div class="yt-row-right">
+                  <div style="display:flex;flex-direction:column;gap:12px;">
+                    <div class="distill-full-header">
+                      <span class="distill-pill"><span>✦</span> Google Hydrogen 视频脱水文字版</span>
+                      <span class="distill-time">${escapeHtml(v.readTime)} · 原片 ${escapeHtml(v.duration)}</span>
+                    </div>
+                    <p class="distill-full-lead">${escapeHtml(v.summary)}</p>
+                    <ul class="distill-timeline">
+                      ${(v.fullTimeline || []).map((row) => `<li><span class="ts-chip">${escapeHtml(row.ts)}</span><span>${escapeHtml(row.text)}</span></li>`).join('')}
+                    </ul>
+                  </div>
+                  <div class="distill-footer">
+                    <div class="distill-tags">
+                      ${(v.tags || []).map((t) => `<span class="mini-tag"># ${escapeHtml(t)}</span>`).join('')}
+                    </div>
+                    <button type="button" class="copy-note-btn" data-id="${escapeHtml(v.id)}">复制脱水笔记</button>
+                  </div>
+                </div>
+              </article>
+            `
+            )
+            .join('')
+        : emptyBoxHtml('该分类下暂无视频');
+
+      bindItemClickHandlers(listEl);
+      listEl.querySelectorAll('.copy-note-btn').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const item = YOUTUBE_VIDEOS.find((x) => x.id === btn.dataset.id);
+          if (!item) return;
+          const text = `【${item.title}】\n${item.summary}\n` + item.fullTimeline.map((r) => `- [${r.ts}] ${r.text}`).join('\n');
+          try {
+            await navigator.clipboard.writeText(text);
+            showToast('已复制该视频的 AI 脱水文字版 ✓');
+          } catch (err) {
+            showToast('已整理脱水文本（当前预览环境限制剪贴板）');
+          }
+        });
+      });
+    }
+
+    /* ================= 渲染：核心情报流（首页 + 二级页） ================= */
+    let activeIntelTab = 'all';
+
+    function buildIntelCardHtml(item) {
+      const href = realHref(item.url, '#' + item.id);
+      return `
+        <a class="intel-item js-open-item" href="${escapeHtml(href)}" ${linkTargetAttrs(item.url)} style="--item-accent:${escapeHtml(item.accent || '#4285F4')}" data-type="${escapeHtml(item.catName)}" data-title="${escapeHtml(item.title)}">
+          <div class="intel-item-top">
+            <div class="intel-badges">
+              ${item.pinned ? '<span class="pin-badge">置顶</span>' : ''}
+              <span class="cat-badge">${escapeHtml(item.catName)}</span>
+            </div>
+            <span class="score-badge">★ ${escapeHtml(item.score)}</span>
+          </div>
+          <div class="intel-item-title">${escapeHtml(item.title)}</div>
+          <p class="intel-item-desc">${escapeHtml(item.desc)}</p>
+          ${
+            item.verify
+              ? `<div class="verify-strip"><span class="verify-label">跟踪验证</span><span>${escapeHtml(item.verify.replace('跟踪验证指标：', ''))}</span></div>`
+              : ''
+          }
+          <div class="intel-item-meta">
+            <span>${escapeHtml(item.source)}</span>
+            <span>${escapeHtml(item.time)}</span>
+          </div>
+        </a>
+      `;
+    }
+
+    function renderHomeIntel() {
+      const tabsEl = document.getElementById('intelTabs');
+      const listEl = document.getElementById('intelFeedList');
+
+      tabsEl.innerHTML = INTEL_TABS.map(
+        (t) => `
+        <button type="button" class="intel-tab ${t.id === activeIntelTab ? 'active' : ''}" data-tab="${t.id}">
+          <span class="tab-dot" style="background:${t.dot}"></span>
+          <span>${t.label}</span>
+        </button>
+      `
+      ).join('');
+      tabsEl.querySelectorAll('.intel-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeIntelTab = btn.dataset.tab;
+          renderHomeIntel();
+          renderIntelSubpage();
+        });
+      });
+
+      const filtered = activeIntelTab === 'all' ? INTEL_ITEMS.slice(0, 5) : INTEL_ITEMS.filter((i) => i.cat === activeIntelTab);
+      listEl.innerHTML = filtered.map(buildIntelCardHtml).join('');
+      bindItemClickHandlers(listEl);
+    }
+
+    function renderIntelSubpage() {
+      const bar = document.getElementById('subpageIntelTabs');
+      const grid = document.getElementById('subpageIntelList');
+
+      bar.innerHTML = INTEL_TABS.map(
+        (t) => `<button type="button" class="filter-chip ${t.id === activeIntelTab ? 'active' : ''}" data-tab="${t.id}">${t.label}</button>`
+      ).join('');
+      bar.querySelectorAll('.filter-chip').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeIntelTab = btn.dataset.tab;
+          renderHomeIntel();
+          renderIntelSubpage();
+        });
+      });
+
+      const filtered = activeIntelTab === 'all' ? INTEL_ITEMS : INTEL_ITEMS.filter((i) => i.cat === activeIntelTab);
+      grid.innerHTML = filtered.map(buildIntelCardHtml).join('');
+      bindItemClickHandlers(grid);
+    }
+
+    /* ================= 渲染：GitHub 黑马（首页 + 二级页） ================= */
+    let activeGhLang = '全部';
+
+    function buildGhCardHtml(repo) {
+      const href = realHref(repo.url, `https://github.com/${repo.name}`);
+      return `
+        <a class="gh-card js-open-item" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" data-type="GitHub 黑马" data-title="${escapeHtml(repo.name)}">
+          <div class="gh-top">
+            <span class="gh-repo">${escapeHtml(repo.name)}</span>
+            <span class="gh-stars">★ ${escapeHtml(repo.stars)}<span class="star-delta">${escapeHtml(repo.delta)}</span></span>
+          </div>
+          <p class="gh-desc">${escapeHtml(repo.desc)}</p>
+          <div class="gh-meta">
+            <span class="lang-pill"><span class="lang-dot" style="background:${escapeHtml(repo.langColor || '#4285F4')}"></span>${escapeHtml(repo.lang)}</span>
+            <span>·</span>
+            <span>协议：${escapeHtml(repo.license)}</span>
+          </div>
+        </a>
+      `;
+    }
+
+    function renderHomeGithub() {
+      const el = document.getElementById('ghList');
+      el.innerHTML = GITHUB_REPOS.slice(0, 3).map(buildGhCardHtml).join('');
+      bindItemClickHandlers(el);
+    }
+
+    function renderGhSubpage() {
+      const bar = document.getElementById('ghFilterBar');
+      const grid = document.getElementById('subpageGhGrid');
+
+      bar.innerHTML = GH_LANGS.map(
+        (l) => `<button type="button" class="filter-chip ${l === activeGhLang ? 'active' : ''}" data-lang="${l}">${l}</button>`
+      ).join('');
+      bar.querySelectorAll('.filter-chip').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeGhLang = btn.dataset.lang;
+          renderGhSubpage();
+        });
+      });
+
+      const list = activeGhLang === '全部' ? GITHUB_REPOS : GITHUB_REPOS.filter((r) => r.lang === activeGhLang);
+      grid.innerHTML = list.map(buildGhCardHtml).join('');
+      bindItemClickHandlers(grid);
+    }
+
+    /* ================= 渲染：宝藏 KOL 雷达（首页 + 二级页） ================= */
+    let activeKolCat = '全部';
+
+    function buildKolCardHtml(k) {
+      const href = realHref(k.url, '#kol-' + k.avatar);
+      return `
+        <a class="kol-card js-open-item" href="${escapeHtml(href)}" ${linkTargetAttrs(k.url)} data-type="宝藏 KOL" data-title="${escapeHtml(k.name)}（${escapeHtml(k.category)}）">
+          <div class="kol-avatar" style="background:${escapeHtml(k.color)};">${escapeHtml(k.avatar)}</div>
+          <div class="kol-body">
+            <div class="kol-top">
+              <span class="kol-name">${escapeHtml(k.name)}</span>
+              <span class="platform-tag">${escapeHtml(k.platform)}</span>
+            </div>
+            <p class="kol-note">${escapeHtml(k.note)}</p>
+          </div>
+        </a>
+      `;
+    }
+
+    function renderHomeKol() {
+      const row = document.getElementById('kolFilterRow');
+      const listEl = document.getElementById('kolList');
+
+      row.innerHTML = KOL_CATEGORIES.map(
+        (cat) => `<button type="button" class="kol-chip ${cat === activeKolCat ? 'active' : ''}" data-kol="${cat}">${cat}</button>`
+      ).join('');
+      row.querySelectorAll('.kol-chip').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeKolCat = btn.dataset.kol;
+          renderHomeKol();
+          renderKolSubpage();
+        });
+      });
+
+      const list = activeKolCat === '全部' ? KOL_LIST.slice(0, 4) : KOL_LIST.filter((k) => k.category === activeKolCat);
+      listEl.innerHTML = list.map(buildKolCardHtml).join('');
+      bindItemClickHandlers(listEl);
+    }
+
+    function renderKolSubpage() {
+      const bar = document.getElementById('subpageKolFilterBar');
+      const grid = document.getElementById('subpageKolGrid');
+
+      bar.innerHTML = KOL_CATEGORIES.map(
+        (cat) => `<button type="button" class="filter-chip ${cat === activeKolCat ? 'active' : ''}" data-kol="${cat}">${cat}</button>`
+      ).join('');
+      bar.querySelectorAll('.filter-chip').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeKolCat = btn.dataset.kol;
+          renderHomeKol();
+          renderKolSubpage();
+        });
+      });
+
+      const list = activeKolCat === '全部' ? KOL_LIST : KOL_LIST.filter((k) => k.category === activeKolCat);
+      grid.innerHTML = list.map(buildKolCardHtml).join('');
+      bindItemClickHandlers(grid);
+    }
+
+    /* ================= 全站 7 视图路由控制器（首页 + 6 个二级页面） ================= */
+    const VIEWS = {
+      home:   { el: document.getElementById('homeView'),       hash: '#',       hideTheme: false },
+      promo:  { el: document.getElementById('promoSubpage'),   hash: '#promo',  hideTheme: false },
+      x:      { el: document.getElementById('xSubpage'),       hash: '#x-feed', hideTheme: true  },
+      videos: { el: document.getElementById('videosSubpage'),  hash: '#videos', hideTheme: false },
+      intel:  { el: document.getElementById('intelSubpage'),   hash: '#intel',  hideTheme: false },
+      github: { el: document.getElementById('ghSubpage'),      hash: '#github', hideTheme: false },
+      kol:    { el: document.getElementById('kolSubpage'),     hash: '#kol',    hideTheme: false }
+    };
+    const floatingThemeWrap = document.getElementById('floatingThemeWrap');
+
+    function showView(viewKey, pushHash = true) {
+      const target = VIEWS[viewKey] || VIEWS.home;
+      Object.values(VIEWS).forEach((v) => v.el.classList.add('hidden'));
+      target.el.classList.remove('hidden');
+      floatingThemeWrap.classList.toggle('hidden', target.hideTheme);
+
+      if (pushHash && location.hash !== target.hash) {
+        history.pushState({ view: viewKey }, '', target.hash);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.getElementById('openPromoSubpageBtn').addEventListener('click', () => showView('promo', true));
+    document.getElementById('openXSubpageBtn').addEventListener('click', () => showView('x', true));
+    document.getElementById('openMoreVideosBtn').addEventListener('click', () => showView('videos', true));
+    document.getElementById('openIntelSubpageBtn').addEventListener('click', () => showView('intel', true));
+    document.getElementById('openGhSubpageBtn').addEventListener('click', () => showView('github', true));
+    document.getElementById('openKolSubpageBtn').addEventListener('click', () => showView('kol', true));
+
+    document.querySelectorAll('.js-back-home').forEach((btn) => {
+      btn.addEventListener('click', () => showView('home', true));
+    });
+
+    function syncRouteFromHash() {
+      const h = location.hash;
+      const found = Object.entries(VIEWS).find(([, cfg]) => cfg.hash === h);
+      showView(found ? found[0] : 'home', false);
+    }
+    window.addEventListener('popstate', syncRouteFromHash);
+
+    /* ================= 轻提示与通用点击绑定 ================= */
+    const toastEl = document.getElementById('toast');
+    let toastTimer = null;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2500);
+    }
+
+    function bindItemClickHandlers(scope = document) {
+      scope.querySelectorAll('.news-card, .js-open-item').forEach((item) => {
+        if (item.dataset.bound) return;
+        item.dataset.bound = '1';
+        item.addEventListener('click', (e) => {
+          triggerPoke();
+          const href = (item.getAttribute('href') || '').trim();
+          if (/^https?:\/\//i.test(href)) {
+            return; // Real external link: allow native browser navigation
+          }
+          e.preventDefault();
+          const type = item.dataset.type || '内容';
+          const title = item.dataset.title || item.textContent.trim();
+          showToast(`${type}暂未附带外链：${title}`);
+        });
+      });
+    }
+
+    /* ================= 大 Logo 交互引擎 ================= */
+    const COLOR_STOPS = [
+      { angle: 0,   rgb: [66, 133, 244],  pastel: [223, 236, 255], name: 'Google 蓝' },
+      { angle: 100, rgb: [52, 168, 83],   pastel: [219, 246, 226], name: 'Google 绿' },
+      { angle: 185, rgb: [251, 188, 5],   pastel: [255, 244, 206], name: 'Google 黄' },
+      { angle: 275, rgb: [234, 67, 53],   pastel: [255, 227, 224], name: 'Google 红' }
+    ];
+
+    function normAngle(deg) {
+      return ((deg % 360) + 360) % 360;
+    }
+    function lerp(a, b, t) {
+      return a + (b - a) * t;
+    }
+    function mixRgb(c1, c2, t) {
+      return [
+        Math.round(lerp(c1[0], c2[0], t)),
+        Math.round(lerp(c1[1], c2[1], t)),
+        Math.round(lerp(c1[2], c2[2], t))
+      ];
+    }
+    function rgbStr(c, alpha = 1) {
+      if (alpha >= 0.999) return `rgb(${c[0]}, ${c[1]}, ${c[2]})`;
+      return `rgba(${c[0]}, ${c[1]}, ${c[2]}, ${alpha.toFixed(3)})`;
+    }
+
+    function sampleRingColor(deg) {
+      const a = normAngle(deg);
+      let prev = COLOR_STOPS[COLOR_STOPS.length - 1];
+      let next = COLOR_STOPS[0];
+      let span = 360 - prev.angle + next.angle;
+      let offset = a >= prev.angle ? a - prev.angle : 360 - prev.angle + a;
+
+      for (let i = 0; i < COLOR_STOPS.length - 1; i++) {
+        if (a >= COLOR_STOPS[i].angle && a < COLOR_STOPS[i + 1].angle) {
+          prev = COLOR_STOPS[i];
+          next = COLOR_STOPS[i + 1];
+          span = next.angle - prev.angle;
+          offset = a - prev.angle;
+          break;
+        }
+      }
+
+      const rawT = offset / span;
+      const t = rawT * rawT * (3 - 2 * rawT);
+
+      return {
+        rgb: mixRgb(prev.rgb, next.rgb, t),
+        pastel: mixRgb(prev.pastel, next.pastel, t),
+        dominantIdx: rawT < 0.5 ? COLOR_STOPS.indexOf(prev) : COLOR_STOPS.indexOf(next),
+        name: rawT < 0.5 ? prev.name : next.name
+      };
+    }
+
+    const heroLogo = document.getElementById('heroLogo');
+    const centerHalo = document.getElementById('centerHalo');
+    const eyebrowDot = document.getElementById('eyebrowDot');
+    const eyebrowText = document.getElementById('eyebrowText');
+
+    const layerRing = document.getElementById('layerRing');
+    const ringSpin = document.getElementById('ringSpin');
+    const layerHead = document.getElementById('layerHead');
+    const eyeLeftWrap = document.getElementById('eyeLeftWrap');
+    const eyeRightWrap = document.getElementById('eyeRightWrap');
+    const layerShine = document.querySelectorAll('.layer-shine');
+    const layerSheen = document.querySelector('.layer-sheen');
+    const pillArcs = document.querySelectorAll('.pill-arc');
+    const normalEyes = document.querySelectorAll('.normal-eye');
+    const happyEyes = document.querySelectorAll('.happy-eye');
+    const dynEyeSparks = document.querySelectorAll('.dyn-eye-spark');
+
+    const dynRingSpot = document.getElementById('dynRingSpot');
+    const dynShadowCore = document.getElementById('dynShadowCore');
+    const dynSphereEdge = document.getElementById('dynSphereEdge');
+    const dynBounceCol = document.getElementById('dynBounceCol');
+    const dynRimAccent = document.getElementById('dynRimAccent');
+    const dynWashGrad = document.getElementById('dynWashGrad');
+    const dynWashC1 = document.getElementById('dynWashC1');
+    const dynWashC2 = document.getElementById('dynWashC2');
+    const dynOppGrad = document.getElementById('dynOppGrad');
+    const dynOppC1 = document.getElementById('dynOppC1');
+
+    const REST_X = 0.54;
+    const REST_Y = -0.34;
+
+    const pointer = { x: null, y: null, lastMoveTs: 0 };
+    window.addEventListener('pointermove', (e) => {
+      pointer.x = e.clientX;
+      pointer.y = e.clientY;
+      pointer.lastMoveTs = performance.now();
+    });
+    window.addEventListener('pointerleave', () => {
+      pointer.x = null;
+      pointer.y = null;
+    });
+
+    const state = {
+      gx: REST_X,
+      gy: REST_Y,
+      tx: REST_X,
+      ty: REST_Y,
+      spinAngle: 0,
+      blink: 1,
+      nextBlinkTs: performance.now() + 2400,
+      blinkPhase: 0,
+      pokeScale: 1,
+      pokeVel: 0,
+      pokeFlash: 0,
+      happyUntil: 0,
+      curRgb: [66, 133, 244],
+      curPastel: [223, 236, 255],
+      curOpp: [251, 188, 5]
+    };
+
+    function triggerPoke() {
+      state.pokeVel = 0.14;
+      state.pokeFlash = 1;
+      state.happyUntil = performance.now() + 650;
+    }
+
+    heroLogo.addEventListener('click', triggerPoke);
+
+    function renderFrame(gx, gy, spinDeg, blinkY, headScale, rgb, pastel, opp, dominantIdx, flash, isHappy) {
+      const r = Math.min(Math.hypot(gx, gy), 1);
+      const strength = Math.min(1.35, 0.42 + r * 0.58 + flash * 0.35);
+      const white = [255, 255, 255];
+
+      layerRing.setAttribute('transform', `translate(${(gx * 2.8).toFixed(2)}, ${(gy * 2.8).toFixed(2)})`);
+      ringSpin.setAttribute('transform', `rotate(${spinDeg.toFixed(2)} 100 100)`);
+      layerHead.setAttribute(
+        'transform',
+        `translate(${(100 + gx * 5.8).toFixed(2)}, ${(100 + gy * 5.8).toFixed(2)}) scale(${headScale.toFixed(3)}) translate(-100, -100)`
+      );
+
+      const groupX = 100 + gx * 22.0;
+      const groupY = 100 + gy * 18.0;
+      const tiltDeg = Math.max(-28, Math.min(28, gx * gy * 96));
+      const tiltRad = (tiltDeg * Math.PI) / 180;
+      const halfGap = 13.8 * (1 - 0.16 * gx * gx);
+      const cosT = Math.cos(tiltRad);
+      const sinT = Math.sin(tiltRad);
+
+      const lx = groupX - halfGap * cosT;
+      const ly = groupY - halfGap * sinT;
+      const rx = groupX + halfGap * cosT;
+      const ry = groupY + halfGap * sinT;
+
+      const leftScaleX = 1 - Math.max(0, -gx) * 0.28 - Math.max(0, gx) * 0.05;
+      const rightScaleX = 1 - Math.max(0, gx) * 0.30 - Math.max(0, -gx) * 0.05;
+      const leftScaleY = (1 - r * 0.06) * (isHappy ? 1 : blinkY);
+      const rightScaleY = (1 - r * 0.10 - Math.max(0, gx) * 0.04) * (isHappy ? 1 : blinkY);
+
+      eyeLeftWrap.setAttribute(
+        'transform',
+        `translate(${lx.toFixed(2)}, ${ly.toFixed(2)}) rotate(${tiltDeg.toFixed(2)}) scale(${leftScaleX.toFixed(3)}, ${leftScaleY.toFixed(3)})`
+      );
+      eyeRightWrap.setAttribute(
+        'transform',
+        `translate(${rx.toFixed(2)}, ${ry.toFixed(2)}) rotate(${(tiltDeg * 1.06).toFixed(2)}) scale(${rightScaleX.toFixed(3)}, ${rightScaleY.toFixed(3)})`
+      );
+
+      normalEyes.forEach((el) => (el.style.display = isHappy ? 'none' : ''));
+      happyEyes.forEach((el) => (el.style.display = isHappy ? '' : 'none'));
+
+      const sx = (-gx * 1.8).toFixed(2);
+      const sy = (-gy * 1.8).toFixed(2);
+      layerShine.forEach((el) => el.setAttribute('transform', `translate(${sx}, ${sy})`));
+      if (layerSheen) {
+        layerSheen.setAttribute('transform', `translate(${(-gx * 1.6).toFixed(2)}, ${(-gy * 1.6).toFixed(2)})`);
+      }
+
+      pillArcs.forEach((arc) => {
+        const idx = Number(arc.dataset.idx);
+        const active = idx === dominantIdx;
+        arc.setAttribute('stroke-width', active ? (13.2 + flash * 2.2).toFixed(1) : '9.8');
+        arc.setAttribute('opacity', active ? '1' : '0.82');
+      });
+
+      const spotAngle = Math.atan2(gy, gx);
+      dynRingSpot.setAttribute('cx', (100 + Math.cos(spotAngle) * 74).toFixed(1));
+      dynRingSpot.setAttribute('cy', (100 + Math.sin(spotAngle) * 74).toFixed(1));
+      dynRingSpot.setAttribute('fill', rgbStr(rgb));
+      dynRingSpot.setAttribute('opacity', Math.min(0.88, 0.34 + 0.36 * strength).toFixed(2));
+
+      dynWashGrad.setAttribute('cx', `${(50 + gx * 44).toFixed(1)}%`);
+      dynWashGrad.setAttribute('cy', `${(50 + gy * 44).toFixed(1)}%`);
+      dynWashC1.setAttribute('stop-color', rgbStr(rgb));
+      dynWashC1.setAttribute('stop-opacity', Math.min(0.50, 0.18 + 0.22 * strength).toFixed(2));
+      dynWashC2.setAttribute('stop-color', rgbStr(rgb));
+      dynWashC2.setAttribute('stop-opacity', Math.min(0.20, 0.05 + 0.08 * strength).toFixed(2));
+
+      dynOppGrad.setAttribute('cx', `${(50 - gx * 40).toFixed(1)}%`);
+      dynOppGrad.setAttribute('cy', `${(50 - gy * 40).toFixed(1)}%`);
+      dynOppC1.setAttribute('stop-color', rgbStr(opp));
+      dynOppC1.setAttribute('stop-opacity', Math.min(0.24, 0.08 + 0.10 * strength).toFixed(2));
+
+      const shadowTint = mixRgb([198, 210, 228], rgb, Math.min(0.24, 0.14 * strength));
+      const edgeTint = mixRgb([226, 236, 250], rgb, Math.min(0.45, 0.26 * strength));
+      dynShadowCore.setAttribute('stop-color', rgbStr(shadowTint));
+      dynSphereEdge.setAttribute('stop-color', rgbStr(edgeTint));
+      dynBounceCol.setAttribute('stop-color', rgbStr(rgb));
+      dynRimAccent.setAttribute('stop-color', rgbStr(rgb));
+
+      const sparkCol = mixRgb(white, pastel, 0.50);
+      dynEyeSparks.forEach((el) => el.setAttribute('fill', rgbStr(sparkCol)));
+
+      centerHalo.style.setProperty('--live-rgb', rgbStr(rgb, 0.50));
+      eyebrowDot.style.backgroundColor = rgbStr(rgb);
+      eyebrowDot.style.color = rgbStr(rgb);
+    }
+
+    let lastTs = performance.now();
+    function tick(now) {
+      const dt = Math.min((now - lastTs) / 1000, 0.05);
+      lastTs = now;
+
+      if (!VIEWS.home.el.classList.contains('hidden')) {
+        const idleTooLong = pointer.x === null || (now - pointer.lastMoveTs > 2600);
+        if (idleTooLong) {
+          const t = now * 0.0011;
+          state.tx = REST_X + Math.sin(t) * 0.08;
+          state.ty = REST_Y + Math.cos(t * 0.85) * 0.06;
+        } else {
+          const rect = heroLogo.getBoundingClientRect();
+          const cx = rect.left + rect.width / 2;
+          const cy = rect.top + rect.height / 2;
+          const dx = pointer.x - cx;
+          const dy = pointer.y - cy;
+          const dist = Math.hypot(dx, dy);
+          const normRadius = Math.max(rect.width * 1.65, 420);
+          const mag = Math.min(dist / normRadius, 1);
+          const eased = 1 - Math.pow(1 - mag, 2.0);
+          const angle = Math.atan2(dy, dx);
+          state.tx = Math.cos(angle) * eased;
+          state.ty = Math.sin(angle) * eased;
+        }
+
+        const lerpF = 1 - Math.exp(-dt * 9.0);
+        state.gx += (state.tx - state.gx) * lerpF;
+        state.gy += (state.ty - state.gy) * lerpF;
+        state.spinAngle = (state.spinAngle + 0.15 * dt * 28) % 360;
+
+        if (state.blinkPhase === 0 && now >= state.nextBlinkTs) {
+          state.blinkPhase = 1;
+        }
+        if (state.blinkPhase === 1) {
+          state.blink -= dt * 15;
+          if (state.blink <= 0.08) {
+            state.blink = 0.08;
+            state.blinkPhase = 2;
+          }
+        } else if (state.blinkPhase === 2) {
+          state.blink += dt * 12;
+          if (state.blink >= 1) {
+            state.blink = 1;
+            state.blinkPhase = 0;
+            state.nextBlinkTs = now + 2800 + Math.random() * 3400;
+          }
+        }
+
+        const force = (1 - state.pokeScale) * 220;
+        state.pokeVel += force * dt;
+        state.pokeVel *= Math.exp(-14 * dt);
+        state.pokeScale += state.pokeVel * dt * 6;
+        if (Math.abs(1 - state.pokeScale) < 0.0005 && Math.abs(state.pokeVel) < 0.0005) {
+          state.pokeScale = 1;
+          state.pokeVel = 0;
+        }
+        state.pokeFlash = Math.max(0, state.pokeFlash - dt * 2.2);
+
+        const gazeDeg = (Math.atan2(state.gy, state.gx) * 180) / Math.PI;
+        const localDeg = normAngle(gazeDeg - state.spinAngle);
+        const sampled = sampleRingColor(localDeg);
+        const oppSampled = sampleRingColor(localDeg + 150);
+
+        const colorLerp = 1 - Math.exp(-dt * 10);
+        state.curRgb = mixRgb(state.curRgb, sampled.rgb, colorLerp);
+        state.curPastel = mixRgb(state.curPastel, sampled.pastel, colorLerp);
+        state.curOpp = mixRgb(state.curOpp, oppSampled.rgb, colorLerp);
+
+        const isHappy = now < state.happyUntil;
+        eyebrowText.textContent = isHappy ? '已为你锁定精选 ✨' : `实时感应 · ${sampled.name}`;
+
+        renderFrame(
+          state.gx,
+          state.gy,
+          state.spinAngle,
+          state.blink,
+          state.pokeScale,
+          state.curRgb,
+          state.curPastel,
+          state.curOpp,
+          sampled.dominantIdx,
+          state.pokeFlash,
+          isHappy
+        );
+      }
+
+      requestAnimationFrame(tick);
+    }
+
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const themeText = document.getElementById('themeText');
+
+    themeToggle.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      const next = isDark ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      themeIcon.textContent = next === 'dark' ? '🌙' : '☀️';
+      themeText.textContent = next === 'dark' ? '深色极夜风' : '明亮 Google 风';
+    });
+
+    function renderAllSections() {
+      renderTopNews();
+      renderHomePromo();
+      renderPromoSubpage();
+      renderHomeXGrid();
+      renderXSubpage();
+      renderHomeVideos();
+      renderVideosSubpage();
+      renderHomeIntel();
+      renderIntelSubpage();
+      renderHomeGithub();
+      renderGhSubpage();
+      renderHomeKol();
+      renderKolSubpage();
+      bindItemClickHandlers(document);
+    }
+
+    async function loadHomeData() {
+      try {
+        const res = await fetch('/api/home', { headers: { Accept: 'application/json' } });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        TOP_NEWS = Array.isArray(data.topNews) ? data.topNews : [];
+        PROMO_ITEMS = Array.isArray(data.promoItems) ? data.promoItems : [];
+        X_POSTS = Array.isArray(data.xPosts) ? data.xPosts : [];
+        X_USERS = Array.isArray(data.xUsers) ? data.xUsers : [];
+        YOUTUBE_VIDEOS = Array.isArray(data.youtubeVideos) ? data.youtubeVideos : [];
+        INTEL_ITEMS = Array.isArray(data.intelItems) ? data.intelItems : [];
+        GITHUB_REPOS = Array.isArray(data.githubRepos) ? data.githubRepos : [];
+        KOL_LIST = Array.isArray(data.kolList) ? data.kolList : [];
+
+        // Dynamically adapt language & video category chips to real data
+        const langs = Array.from(new Set(GITHUB_REPOS.map((r) => r.lang).filter(Boolean)));
+        if (langs.length) GH_LANGS = ['全部', ...langs];
+        const ytCats = Array.from(new Set(YOUTUBE_VIDEOS.map((v) => v.category).filter(Boolean)));
+        if (ytCats.length) YT_CATEGORIES = ['全部', ...ytCats];
+      } catch (err) {
+        console.error('Failed to load /api/home:', err);
+        showToast('数据加载失败，请稍后刷新重试');
+      }
+      renderAllSections();
+    }
+
+    syncRouteFromHash();
+    loadHomeData();
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>

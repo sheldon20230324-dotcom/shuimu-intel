@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>投料与审核后台 · 水木情报局</title>
+  <link rel="stylesheet" href="/sm-static/style.css" />
+  <style>
+    .admin-wrap { max-width: 1180px; margin: 22px auto 60px; padding: 0 18px; }
+    .login-box { max-width: 420px; margin: 90px auto; background: var(--bg-panel); border: 1px solid var(--border-strong); border-radius: 10px; padding: 24px; }
+    .form-label { display: block; font-size: 12px; color: var(--text-secondary); margin: 12px 0 6px; }
+    .input, .textarea, .select {
+      width: 100%; background: var(--bg-canvas); color: var(--text-primary);
+      border: 1px solid var(--border-subtle); border-radius: 6px; padding: 9px 11px; font-size: 13px; outline: none;
+    }
+    .input:focus, .textarea:focus, .select:focus { border-color: var(--cyan); }
+    .textarea { min-height: 220px; font-family: var(--sans); line-height: 1.6; resize: vertical; }
+    .btn-primary {
+      background: var(--emerald); color: #04130d; border: none; border-radius: 6px;
+      padding: 8px 16px; font-weight: 700; font-size: 13px; cursor: pointer;
+    }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-cyan {
+      background: var(--cyan); color: #05131e; border: none; border-radius: 6px;
+      padding: 8px 16px; font-weight: 700; font-size: 13px; cursor: pointer;
+    }
+    .btn-danger {
+      background: var(--rose-bg); color: var(--rose); border: 1px solid rgba(251,113,133,0.3);
+      border-radius: 5px; padding: 4px 9px; font-size: 12px; cursor: pointer;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; align-items: start; }
+    .row-flex { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .toast { margin-top: 10px; padding: 9px 12px; border-radius: 6px; font-size: 12.5px; display: none; }
+    .toast.ok { display: block; background: var(--emerald-bg); color: var(--emerald); border: 1px solid rgba(16,185,129,0.3); }
+    .toast.err { display: block; background: var(--rose-bg); color: var(--rose); border: 1px solid rgba(251,113,133,0.3); }
+    .admin-item { padding: 10px 0; border-bottom: 1px solid var(--border-subtle); display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+    .admin-item:last-child { border-bottom: none; }
+    @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="live-dot"></span>
+        <span class="brand-title">水木情报局 · 私密投料台</span>
+        <span class="brand-sub mono">ADMIN CONSOLE</span>
+      </div>
+      <div class="topbar-right">
+        <a href="/" class="btn-ghost">← 返回情报大厅</a>
+        <button id="logoutBtn" class="btn-ghost" style="display:none;">退出登录</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-wrap">
+    <!-- Login View -->
+    <section id="loginView" class="login-box">
+      <h2 style="font-size:17px;margin-bottom:6px;">身份验证</h2>
+      <p style="font-size:12.5px;color:var(--text-secondary);">请输入服务器 `.env` 中配置的管理密码进入投料与审核后台。</p>
+      <label class="form-label">管理密码</label>
+      <input id="pwInput" type="password" class="input mono" placeholder="SM-xxxxxxxx" />
+      <div style="margin-top:14px;">
+        <button id="loginBtn" class="btn-primary" style="width:100%;">验证并进入后台</button>
+      </div>
+      <div id="loginToast" class="toast"></div>
+    </section>
+
+    <!-- Main Admin Console -->
+    <section id="consoleView" style="display:none;">
+      <div class="grid-2">
+        <!-- Left: Paste Ingest -->
+        <div class="widget">
+          <div class="widget-head">
+            <div class="widget-title"><span class="dot dot-emerald"></span>一键投料清洗（GrokBot / Gemini 报告）</div>
+            <span class="widget-meta mono">AI CLEAN + REWRITE</span>
+          </div>
+          <div class="widget-body">
+            <div class="row-flex">
+              <div style="flex:1;min-width:150px;">
+                <label class="form-label" style="margin-top:0;">来源渠道</label>
+                <select id="srcOrigin" class="select">
+                  <option value="grok">GrokBot · X 雷达</option>
+                  <option value="gemini">Gemini · 全网/油管轮询</option>
+                  <option value="manual">手动精选</option>
+                </select>
+              </div>
+              <div style="flex:1;min-width:150px;">
+                <label class="form-label" style="margin-top:0;">入库状态</label>
+                <select id="forceStatus" class="select">
+                  <option value="">跟随系统自动规则</option>
+                  <option value="published">清洗后直接上线首页</option>
+                  <option value="draft">先存入草稿箱待审核</option>
+                </select>
+              </div>
+            </div>
+            <label class="form-label">直接粘贴 GrokBot 或 Gemini 跑出来的完整原始报告</label>
+            <textarea id="rawText" class="textarea" placeholder="把 GrokBot Tasks 或 Gemini 自动轮询的完整文本直接粘贴在这里，系统将自动拆解成多条情报卡、去重、打分、合规改写，并自动提取里面的宝藏 KOL 和市场情绪..."></textarea>
+            <div class="row-flex" style="margin-top:12px;justify-content:space-between;">
+              <button id="pasteSubmitBtn" class="btn-primary">⚡ AI 清洗、改写并入库</button>
+              <button id="runPublicBtn" class="btn-cyan">↻ 立即运行免费公开源采集</button>
+            </div>
+            <div id="ingestToast" class="toast"></div>
+          </div>
+        </div>
+
+        <!-- Right: Settings + Webhook Info -->
+        <div class="col-stack">
+          <div class="widget">
+            <div class="widget-head">
+              <div class="widget-title"><span class="dot dot-cyan"></span>发布规则与情绪总控</div>
+            </div>
+            <div class="widget-body">
+              <div class="row-flex">
+                <label style="display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer;">
+                  <input id="autoPubChk" type="checkbox" /> 达到分数线自动上线首页
+                </label>
+                <div style="display:flex;align-items:center;gap:6px;font-size:12.5px;">
+                  <span>最低上线分</span>
+                  <input id="minScoreInput" type="number" step="0.5" min="1" max="10" class="input mono" style="width:74px;padding:5px 8px;" />
+                </div>
+              </div>
+              <div class="row-flex" style="margin-top:10px;">
+                <div style="width:100px;">
+                  <label class="form-label" style="margin-top:0;">情绪分(0-100)</label>
+                  <input id="sentScoreInput" type="number" min="0" max="100" class="input mono" />
+                </div>
+                <div style="flex:1;">
+                  <label class="form-label" style="margin-top:0;">情绪标签</label>
+                  <input id="sentLabelInput" type="text" class="input" placeholder="如：理性分歧 / 偏多" />
+                </div>
+              </div>
+              <label class="form-label">一句话宏观共识 / 背离提示</label>
+              <input id="sentNoteInput" type="text" class="input" />
+              <div style="margin-top:12px;">
+                <button id="saveSettingsBtn" class="btn-ghost" style="color:var(--emerald);border-color:rgba(16,185,129,0.35);">保存规则与情绪设置</button>
+              </div>
+              <div id="settingsToast" class="toast"></div>
+            </div>
+          </div>
+
+          <div class="widget">
+            <div class="widget-head">
+              <div class="widget-title"><span class="dot dot-amber"></span>最近投料与采集日志</div>
+            </div>
+            <div class="widget-body" id="ingestLogs" style="max-height:240px;overflow-y:auto;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Drafts & Published Management -->
+      <div class="widget" style="margin-top:16px;">
+        <div class="widget-head">
+          <div class="tabs" id="mgrTabs">
+            <button class="tab-btn active" data-pane="drafts">待审核草稿 (<span id="draftCnt">0</span>)</button>
+            <button class="tab-btn" data-pane="published">已发布情报 (<span id="pubCnt">0</span>)</button>
+          </div>
+          <button id="reloadAdminBtn" class="btn-ghost">↻ 刷新列表</button>
+        </div>
+        <div class="widget-body" id="mgrList"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const KEY = "shuimu_admin_pw";
+    let adminPw = sessionStorage.getItem(KEY) || "";
+    let cacheOverview = null;
+    let currentPane = "drafts";
+
+    const esc = (s) => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+
+    function showToast(id, msg, ok = true) {
+      const el = document.getElementById(id);
+      el.className = "toast " + (ok ? "ok" : "err");
+      el.textContent = msg;
+    }
+
+    async function api(path, opts = {}) {
+      const headers = { "X-Admin-Password": adminPw, ...(opts.headers || {}) };
+      if (opts.body && !headers["Content-Type"]) headers["Content-Type"] = "application/json";
+      const r = await fetch(path, { ...opts, headers });
+      const data = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(data.detail || `HTTP ${r.status}`);
+      return data;
+    }
+
+    async function tryEnter() {
+      if (!adminPw) return;
+      try {
+        await api("/sm-api/admin/verify", { method: "POST" });
+        document.getElementById("loginView").style.display = "none";
+        document.getElementById("consoleView").style.display = "block";
+        document.getElementById("logoutBtn").style.display = "inline-flex";
+        await loadOverview();
+      } catch (e) {
+        sessionStorage.removeItem(KEY);
+        adminPw = "";
+        showToast("loginToast", "密码验证失败，请重试", false);
+      }
+    }
+
+    async function loadOverview() {
+      const data = await api("/sm-api/admin/overview");
+      cacheOverview = data;
+      const s = data.settings || {};
+      document.getElementById("autoPubChk").checked = s.auto_publish === "true";
+      document.getElementById("minScoreInput").value = s.min_publish_score || "6.5";
+      document.getElementById("sentScoreInput").value = s.macro_sentiment_score || "52";
+      document.getElementById("sentLabelInput").value = s.macro_sentiment_label || "";
+      document.getElementById("sentNoteInput").value = s.macro_sentiment_note || "";
+
+      document.getElementById("draftCnt").textContent = (data.drafts || []).length;
+      document.getElementById("pubCnt").textContent = (data.published || []).length;
+
+      const logs = data.ingests || [];
+      document.getElementById("ingestLogs").innerHTML = logs.length
+        ? logs.map((l) => `
+            <div style="padding:6px 0;border-bottom:1px solid var(--border-subtle);font-size:12px;">
+              <div style="display:flex;justify-content:space-between;">
+                <strong>${esc(l.source_label || l.source_origin)}</strong>
+                <span class="mono" style="color:${l.status==='ok'?'var(--emerald)':'var(--rose)'};">+${l.items_created}条 / +${l.kols_created}KOL</span>
+              </div>
+              <div class="mono" style="font-size:11px;color:var(--text-muted);">${esc(l.created_at)} ${l.error ? "· " + esc(l.error) : ""}</div>
+            </div>
+          `).join("")
+        : '<div class="empty-state">暂无投料记录</div>';
+
+      renderMgrList();
+    }
+
+    function renderMgrList() {
+      const list = (cacheOverview && cacheOverview[currentPane]) || [];
+      const el = document.getElementById("mgrList");
+      if (!list.length) {
+        el.innerHTML = `<div class="empty-state">${currentPane === "drafts" ? "草稿箱为空" : "暂无已发布情报"}</div>`;
+        return;
+      }
+      el.innerHTML = list.map((it) => `
+        <div class="admin-item">
+          <div style="min-width:0;flex:1;">
+            <div class="badge-group" style="margin-bottom:4px;">
+              <span class="badge badge-muted mono">#${it.id}</span>
+              <span class="badge badge-official mono">${Number(it.score).toFixed(1)}</span>
+              <span class="badge badge-muted">${esc(it.category)}</span>
+              <span class="badge badge-muted">${esc(it.source_name || it.source_origin)}</span>
+              ${it.pinned ? '<span class="badge badge-kol">已置顶</span>' : ""}
+            </div>
+            <div style="font-weight:700;font-size:14px;">${esc(it.title)}</div>
+            <div style="font-size:12.5px;color:var(--text-secondary);margin-top:3px;">${esc(it.summary)}</div>
+          </div>
+          <div class="row-flex">
+            ${it.status === "draft"
+              ? `<button class="btn-ghost" style="color:var(--emerald);" onclick="patchItem(${it.id}, {status:'published'})">发布上线</button>`
+              : `<button class="btn-ghost" onclick="patchItem(${it.id}, {status:'draft'})">撤回草稿</button>`}
+            <button class="btn-ghost" onclick="patchItem(${it.id}, {pinned: ${it.pinned ? 0 : 1}})">${it.pinned ? "取消置顶" : "置顶"}</button>
+            <button class="btn-danger" onclick="delItem(${it.id})">删除</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    window.patchItem = async (id, body) => {
+      await api(`/sm-api/admin/intel/${id}`, { method: "PATCH", body: JSON.stringify(body) });
+      await loadOverview();
+    };
+    window.delItem = async (id) => {
+      if (!confirm("确认永久删除这条情报？")) return;
+      await api(`/sm-api/admin/intel/${id}`, { method: "DELETE" });
+      await loadOverview();
+    };
+
+    document.getElementById("loginBtn").onclick = async () => {
+      adminPw = document.getElementById("pwInput").value.trim();
+      sessionStorage.setItem(KEY, adminPw);
+      await tryEnter();
+    };
+    document.getElementById("pwInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") document.getElementById("loginBtn").click();
+    });
+    document.getElementById("logoutBtn").onclick = () => {
+      sessionStorage.removeItem(KEY);
+      location.reload();
+    };
+
+    document.getElementById("pasteSubmitBtn").onclick = async () => {
+      const btn = document.getElementById("pasteSubmitBtn");
+      const raw_text = document.getElementById("rawText").value.trim();
+      if (raw_text.length < 20) return showToast("ingestToast", "请先粘贴完整的 GrokBot 或 Gemini 报告内容", false);
+      btn.disabled = true;
+      btn.textContent = "⏳ Gemini 正在清洗、去重与改写...";
+      try {
+        const res = await api("/sm-api/admin/ingest/paste", {
+          method: "POST",
+          body: JSON.stringify({
+            source_origin: document.getElementById("srcOrigin").value,
+            force_status: document.getElementById("forceStatus").value || null,
+            raw_text,
+          }),
+        });
+        document.getElementById("rawText").value = "";
+        showToast("ingestToast", `处理完成！新增 ${res.items_created} 条情报（去重 ${res.items_deduped} 条），提取 ${res.kols_created} 位 KOL。`, true);
+        await loadOverview();
+      } catch (e) {
+        showToast("ingestToast", e.message, false);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "⚡ AI 清洗、改写并入库";
+      }
+    };
+
+    document.getElementById("runPublicBtn").onclick = async () => {
+      const btn = document.getElementById("runPublicBtn");
+      btn.disabled = true;
+      btn.textContent = "⏳ 正在拉取 GitHub/HN/RSS/行情并清洗...";
+      try {
+        const res = await api("/sm-api/admin/collect/run", { method: "POST" });
+        showToast("ingestToast", `采集完成！抓回 ${res.raw_collected} 条原始素材、更新 ${res.pulse_updated} 项市场脉搏，清洗新增 ${res.created} 条情报。`, true);
+        await loadOverview();
+      } catch (e) {
+        showToast("ingestToast", e.message, false);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "↻ 立即运行免费公开源采集";
+      }
+    };
+
+    document.getElementById("saveSettingsBtn").onclick = async () => {
+      try {
+        await api("/sm-api/admin/settings", {
+          method: "POST",
+          body: JSON.stringify({
+            auto_publish: document.getElementById("autoPubChk").checked,
+            min_publish_score: parseFloat(document.getElementById("minScoreInput").value || "6.5"),
+            macro_sentiment_score: parseInt(document.getElementById("sentScoreInput").value || "52", 10),
+            macro_sentiment_label: document.getElementById("sentLabelInput").value.trim(),
+            macro_sentiment_note: document.getElementById("sentNoteInput").value.trim(),
+          }),
+        });
+        showToast("settingsToast", "已保存最新规则与情绪配置", true);
+      } catch (e) {
+        showToast("settingsToast", e.message, false);
+      }
+    };
+
+    document.getElementById("mgrTabs").addEventListener("click", (e) => {
+      const b = e.target.closest(".tab-btn");
+      if (!b) return;
+      document.querySelectorAll("#mgrTabs .tab-btn").forEach((x) => x.classList.remove("active"));
+      b.classList.add("active");
+      currentPane = b.dataset.pane;
+      renderMgrList();
+    });
+    document.getElementById("reloadAdminBtn").onclick = loadOverview;
+
+    if (adminPw) tryEnter();
+  </script>
+</body>
+</html>
